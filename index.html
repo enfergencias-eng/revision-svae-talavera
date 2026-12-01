@@ -109,7 +109,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .esc button[style*="--c"][aria-pressed="true"]{background:var(--c);border-color:var(--c);color:var(--t,#fff)}
 .note{margin-top:8px}.note label{margin:0 0 4px;color:var(--inct)}
 .note select.motivo{min-height:50px;margin-bottom:8px;font-weight:600}
-.numrow{display:flex;align-items:center;gap:10px}.numrow input{max-width:160px}.numrow span{font-weight:700;color:var(--mut)}
+.numrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.numrow input{max-width:160px}.numrow .lleno{margin-left:auto;white-space:nowrap}.numrow span{font-weight:700;color:var(--mut)}
 .hint{margin:6px 0 0;font-size:.85rem;color:var(--inct);font-weight:600}
 .grp{margin:26px 0 0;padding:10px 12px 10px 14px;border-radius:10px;background:linear-gradient(135deg,#1b4a8a,#2a62b5);border-left:9px solid var(--gold);color:#fff;font:700 1rem/1.2 var(--tit);letter-spacing:.04em;text-transform:uppercase;box-shadow:0 2px 0 rgba(12,36,71,.18)}
 .grp.verde{background:linear-gradient(135deg,#166b42,#1f8a54);border-left-color:#9be8c0}
@@ -382,7 +382,7 @@ noscript{display:block;padding:16px}
      "detalleObl": true,
      "notaLbl": "Incidencia (obligatorio): escribe el fármaco o fármacos afectados",
      "ph": "Qué fármaco(s) y cuántas ampollas",
-     "nota": "Es la parte frontal que se desliza, con las ampollas. Comprueba que están todas las ampollas sobre su nombre.",
+     "nota": "Es la parte frontal que se desliza, con las ampollas. Revisa las caducidades y comprueba que está el número de ampollas establecido: que no falte ninguna en su hueco, sobre su nombre.",
      "soloApp": true
     },
     {
@@ -409,13 +409,14 @@ noscript{display:block;padding:16px}
      "gc": "verde",
      "t": "Bares",
      "tipo": "num",
-     "max": 200,
+     "max": 300,
+     "lleno": 200,
      "unidad": "bar",
      "auto": {
       "nivel": "o2g1-n",
       "umbral": 100
      },
-     "nota": "Capacidad máxima: 200 bar. Con 100 bar o más se marca solo «Más de la mitad»; con menos, «Menos de la mitad».",
+     "nota": "Llena marca unos 200 bar (a veces algo más: pon lo que marque). Con 100 bar o más se marca solo «Más de la mitad»; con menos, «Menos de la mitad».",
      "soloApp": true
     },
     {
@@ -440,13 +441,14 @@ noscript{display:block;padding:16px}
      "gc": "verde",
      "t": "Bares",
      "tipo": "num",
-     "max": 200,
+     "max": 300,
+     "lleno": 200,
      "unidad": "bar",
      "auto": {
       "nivel": "o2g2-n",
       "umbral": 100
      },
-     "nota": "Capacidad máxima: 200 bar. Con 100 bar o más se marca solo «Más de la mitad»; con menos, «Menos de la mitad».",
+     "nota": "Llena marca unos 200 bar (a veces algo más: pon lo que marque). Con 100 bar o más se marca solo «Más de la mitad»; con menos, «Menos de la mitad».",
      "soloApp": true
     },
     {
@@ -471,13 +473,14 @@ noscript{display:block;padding:16px}
      "gc": "verde",
      "t": "Bares",
      "tipo": "num",
-     "max": 200,
+     "max": 300,
+     "lleno": 200,
      "unidad": "bar",
      "auto": {
       "nivel": "o2p1-n",
       "umbral": 70
      },
-     "nota": "Capacidad máxima: 200 bar. Con 70 bar o más se marca solo «Más de 70 bar»; con 69 o menos, «Menos de 70 bar» y cuenta como incidencia.",
+     "nota": "Llena marca unos 200 bar (a veces algo más: pon lo que marque). Con 70 bar o más se marca solo «Más de 70 bar»; con 69 o menos, «Menos de 70 bar» y cuenta como incidencia.",
      "soloApp": true
     },
     {
@@ -502,13 +505,14 @@ noscript{display:block;padding:16px}
      "gc": "verde",
      "t": "Bares",
      "tipo": "num",
-     "max": 200,
+     "max": 300,
+     "lleno": 200,
      "unidad": "bar",
      "auto": {
       "nivel": "o2p2-n",
       "umbral": 70
      },
-     "nota": "Capacidad máxima: 200 bar. Con 70 bar o más se marca solo «Más de 70 bar»; con 69 o menos, «Menos de 70 bar» y cuenta como incidencia.",
+     "nota": "Llena marca unos 200 bar (a veces algo más: pon lo que marque). Con 70 bar o más se marca solo «Más de 70 bar»; con 69 o menos, «Menos de 70 bar» y cuenta como incidencia.",
      "soloApp": true
     },
     {
@@ -1857,7 +1861,9 @@ function buildItem(it){
     box.appendChild(h('div',{class:'numrow'},[
       h('input',{id:'in-'+it.id,type:'text',inputmode:'decimal',placeholder:'0',value:a.v,'aria-label':it.t,
         oninput:function(e){ans(it).v=e.target.value.trim();save();updateItem(it);autoNivel(it);updateAll();}}),
-      h('span',{text:it.unidad||''})
+      h('span',{text:it.unidad||''}),
+      it.lleno!=null?h('button',{type:'button',class:'small lleno',id:'ll-'+it.id,text:'Llena ('+it.lleno+' '+(it.unidad||'')+')',
+        onclick:function(){var v=String(it.lleno);ans(it).v=v;var inp=$('in-'+it.id);if(inp)inp.value=v;save();updateItem(it);autoNivel(it);updateAll();}}):null
     ]));
     box.appendChild(h('p',{class:'hint',id:'hint-'+it.id,hidden:true}));
   }else if(it.tipo==='esc'){
@@ -1993,6 +1999,28 @@ function safe(s){
 function fileName(){
   return 'Revision_SVAE_'+CFG.codigo.replace(/[^A-Za-z0-9]/g,'')+'_'+S.fecha+'_'+S.hora.replace(':','')+'.pdf';
 }
+/* imagen pequeña de dónde está el nicho del día, para el PDF (ilustración reducida + recuadros en vectorial) */
+function nichoImg(){
+  if(CTX.sinNicho||CTX.nicho==null)return Promise.resolve(null);
+  var f=figNicho(nichoInfo(CTX.nicho))[0];
+  if(!f||!f.p||!CFG.paredes[f.p])return Promise.resolve(null);
+  var cap=String(f.cap||'').replace(/\s*Revisa (la|las) [^.]*parpade[a-z]*\.?/i,'').trim();
+  return new Promise(function(res){
+    var done=false,fin=function(v){if(!done){done=true;res(v);}};
+    var im=new Image();
+    im.onload=function(){
+      try{
+        var k=Math.min(1,520/Math.max(im.naturalWidth,im.naturalHeight)),cw=Math.round(im.naturalWidth*k),ch=Math.round(im.naturalHeight*k);
+        var c=document.createElement('canvas');c.width=cw;c.height=ch;
+        var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,ch);g.drawImage(im,0,0,cw,ch);
+        fin({url:c.toDataURL('image/jpeg',0.82),w:cw,h:ch,boxes:(f.boxes||(f.box?[f.box]:[])),ring:f.ring||null,cap:cap});
+      }catch(e){fin(null);}
+    };
+    im.onerror=function(){fin(null);};
+    setTimeout(function(){fin(null);},5000);
+    im.src=CFG.paredes[f.p].img;
+  });
+}
 function titleImg(){
   var txt='REVISIÓN DE UNIDAD';
   function draw(){
@@ -2011,7 +2039,7 @@ function titleImg(){
   }catch(e){}
   return Promise.resolve(draw());
 }
-function buildPDF(TI){
+function buildPDF(TI,NI){
   var J=window.jspdf.jsPDF;
   var doc=new J({unit:'mm',format:'a4',orientation:'portrait',compress:true});
   var W=210,H=297,M=12,CW=W-2*M,TOP2=20,BOT=H-19,y=0;
@@ -2207,7 +2235,14 @@ function buildPDF(TI){
       ops.push(paraOp(g.toUpperCase(),okI.map(function(it){var v=vOf(it);return v?it.t+': '+v:it.t;}).join('  ·  '),w,!!grp[0].pdfBajo));
     }
     flush();
+    if(sec.nicho&&NI)ops.push(nimgOp(w));
     return ops;
+  }
+  function nimgOp(w){
+    var kk=Math.min(38/NI.w,50/NI.h),iw=NI.w*kk,ih=NI.h*kk;
+    font(7.5,'normal');var cl=doc.splitTextToSize(safe(NI.cap||''),Math.max(20,w-iw-8));
+    var th=4.2+cl.length*lh(7.5);
+    return {k:'nimg',iw:iw,ih:ih,cl:cl,h:Math.max(ih,th)+3.2};
   }
   function photoOp(it,w,maxH){
     var ph=PH[it.id],kk=Math.min(38/ph.w,maxH/ph.h),iw=ph.w*kk,ih=ph.h*kk;
@@ -2263,6 +2298,16 @@ function buildPDF(TI){
           });
           yq+=r.h;
         });
+      }else if(o.k==='nimg'){
+        var ix=x+1.5,iy=yy+1.2;
+        try{doc.addImage(NI.url,'JPEG',ix,iy,o.iw,o.ih);}catch(e){}
+        stroke(C.line);doc.setLineWidth(0.2);doc.rect(ix,iy,o.iw,o.ih);
+        doc.setDrawColor(227,0,15);doc.setLineWidth(0.6);
+        (NI.boxes||[]).forEach(function(b){doc.rect(ix+b.l/100*o.iw,iy+b.t/100*o.ih,b.w/100*o.iw,b.h/100*o.ih);});
+        if(NI.ring)doc.circle(ix+NI.ring.x/100*o.iw,iy+NI.ring.y/100*o.ih,2.2);
+        doc.setLineWidth(0.2);
+        font(7,'bold');col(MUTD);doc.text('DÓNDE ESTÁ (recuadro rojo)',ix+o.iw+3.5,iy+3);
+        font(7.5,'normal');col(MUT);doc.text(o.cl,ix+o.iw+3.5,iy+3+lh(7.5)+0.6);
       }else if(o.k==='photo'){
         fill([228,233,241]);doc.rect(x,yy,w,5.4,'F');fill([170,180,196]);doc.rect(x,yy,1.3,5.4,'F');
         font(7.6,'bold');col(MUTD);doc.text('FOTO · PRUEBA DE USUARIO',x+3,yy+3.7);
@@ -2407,7 +2452,9 @@ function onGenerate(mode){
     if(!ok)throw new Error('lib');
     return titleImg();
   }).then(function(TI){
-    var blob=buildPDF(TI),name=fileName();
+    return nichoImg().then(function(NI){return {TI:TI,NI:NI};},function(){return {TI:TI,NI:null};});
+  }).then(function(R){
+    var blob=buildPDF(R.TI,R.NI),name=fileName();
     LASTPDF={blob:blob,name:name};
     return deliver(blob,name).then(function(r){showResult(r,name,mode);});
   }).catch(function(e){
