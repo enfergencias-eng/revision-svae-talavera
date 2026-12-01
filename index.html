@@ -35,6 +35,13 @@ header{position:relative;overflow:hidden;display:flex;flex-direction:column;alig
 header h1{position:relative;margin:16px 0 0;font:700 clamp(1.7rem,8.2vw,2.5rem)/1.05 var(--tit);text-transform:uppercase;letter-spacing:.07em;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.35)}
 header p{position:relative;margin:8px 0 0;color:var(--gold);font:700 .95rem/1.2 var(--tit);letter-spacing:.06em;text-transform:uppercase}
 main{max-width:680px;margin:0 auto;padding:0 14px 40px}
+.bnicho{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:5;display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border:2px solid var(--gold);border-radius:12px;background:var(--gold);color:#0c2447;font:700 .9rem/1.1 var(--tit);box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer}
+.bnicho:active{transform:translateY(1px)}
+#bn-ov{position:fixed;inset:0;z-index:50;background:rgba(4,17,43,.72);display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 10px 14px;overflow-y:auto}
+#bn-ov .bnbox{width:100%;max-width:600px;background:var(--card);color:var(--ink);border-radius:16px;padding:14px 14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#bn-ov .bnhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#bn-ov h2{margin:0;font:700 1.25rem/1.2 var(--tit);text-transform:uppercase;letter-spacing:.04em}
+#bn-ov select{width:100%;font-size:1.05rem}
 .banner{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--warnbg);color:var(--warnt);border:1.5px solid var(--gold);font-size:.92rem}
 .banner button{margin-top:8px}
 #bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;margin:0 -14px;padding:8px 14px;background:rgba(230,238,250,.96);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -193,6 +200,7 @@ noscript{display:block;padding:16px}
     <img class="logo" id="logo" alt="Logotipo SVAE Talavera" width="160" height="160">
     <svg class="ecg rs" viewBox="0 0 200 88" preserveAspectRatio="none" role="img" aria-label="Ritmo sinusal"><path d="M0 44 H8 C11 36 17 36 20 44 H28 L31 49 L36 6 L41 60 L45 44 H58 C63 28 76 28 81 44 H100 H108 C111 36 117 36 120 44 H128 L131 49 L136 6 L141 60 L145 44 H158 C163 28 176 28 181 44 H200"/></svg>
   </div>
+  <button type="button" class="bnicho" id="bnicho" aria-haspopup="dialog">🔍 Buscar nicho</button>
   <h1>Revisión de unidad</h1><p id="sub"></p>
 </header>
 <main id="app"></main>
@@ -1798,6 +1806,39 @@ function buildCrewCard(){
 
 function renderKeep(){var y=window.pageYOffset;render();window.scrollTo(0,y);}
 
+/* ---------- buscar nicho: elegir cualquier nicho y ver dónde está ---------- */
+function abrirBuscarNicho(){
+  var old=$('bn-ov');if(old)old.remove();
+  var sel=h('select',{id:'bn-sel','aria-label':'Número de nicho'});
+  sel.appendChild(h('option',{value:'',text:'Elige un nicho…'}));
+  var lista=[];
+  CFG.nichos.forEach(function(x){
+    if(x.conj)x.conj.forEach(function(k){lista.push({n:k,base:x.n,t:'Nicho '+k+' (va en el nicho conjunto 2 a 6)'});});
+    else lista.push({n:x.n,base:x.n,t:x.nombre});
+  });
+  lista.sort(function(a,b){return a.n-b.n;});
+  lista.forEach(function(o){sel.appendChild(h('option',{value:String(o.base)+'|'+o.n,text:o.t}));});
+  var zona=h('div',{id:'bn-zona'});
+  sel.addEventListener('change',function(){
+    zona.textContent='';
+    if(!sel.value)return;
+    var nn=nichoInfo(parseInt(sel.value.split('|')[0],10));
+    figNicho(nn).forEach(function(f){if(!f.foto)f.titulo='Dónde está (el recuadro rojo parpadea)';zona.appendChild(figEl(f));});
+  });
+  var cerrar=function(){ov.remove();document.removeEventListener('keydown',esc);var b=$('bnicho');if(b)b.focus();};
+  var esc=function(e){if(e.key==='Escape')cerrar();};
+  var ov=h('div',{id:'bn-ov',role:'dialog','aria-modal':'true','aria-label':'Buscar nicho'},[
+    h('div',{class:'bnbox'},[
+      h('div',{class:'bnhead'},[h('h2',{text:'Buscar nicho'}),h('button',{type:'button',class:'small',id:'bn-cerrar',text:'Cerrar ✕',onclick:function(){cerrar();}})]),
+      h('label',{for:'bn-sel',text:'¿Qué nicho buscas?'}),sel,zona
+    ])
+  ]);
+  ov.addEventListener('click',function(e){if(e.target===ov)cerrar();});
+  document.addEventListener('keydown',esc);
+  document.body.appendChild(ov);
+  sel.focus();
+}
+(function(){var b=document.getElementById('bnicho');if(b)b.addEventListener('click',abrirBuscarNicho);})();
 function render(){
   recompute();
   var app=$('app');app.textContent='';
