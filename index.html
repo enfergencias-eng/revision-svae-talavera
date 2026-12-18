@@ -128,6 +128,9 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .numrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.numrow input{max-width:160px}.numrow .lleno{margin-left:auto;white-space:nowrap}.numrow span{font-weight:700;color:var(--mut)}
 .hint{margin:6px 0 0;font-size:.85rem;color:var(--inct);font-weight:600}
 .grp{margin:26px 0 0;padding:10px 12px 10px 14px;border-radius:10px;background:linear-gradient(135deg,#1b4a8a,#2a62b5);border-left:9px solid var(--gold);color:#fff;font:700 1rem/1.2 var(--tit);letter-spacing:.04em;text-transform:uppercase;box-shadow:0 2px 0 rgba(12,36,71,.18)}
+.item.calor{background:#fff1e6}
+@media (prefers-color-scheme:dark){.item.calor{background:#3a1d10}}
+.grp.calor{background:linear-gradient(135deg,#b3401a,#e0662a);border-left-color:#ffd27a;margin-top:30px}
 .grp.verde{background:linear-gradient(135deg,#166b42,#1f8a54);border-left-color:#9be8c0}
 .body>.grp:first-child,.body>.fig+.grp,.body>.warn+.grp{margin-top:16px}
 .grp+.item{margin-top:10px}
@@ -3567,6 +3570,7 @@ noscript{display:block;padding:16px}
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
+     "g": "Nicho 28 superior · puerta encima del ampulario (sueros)",
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     },
     {
@@ -3578,6 +3582,7 @@ noscript{display:block;padding:16px}
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
+     "g": "Nicho 28 superior · puerta encima del ampulario (sueros)",
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     },
     {
@@ -3589,6 +3594,7 @@ noscript{display:block;padding:16px}
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
+     "g": "Nicho 28 superior · puerta encima del ampulario (sueros)",
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     },
     {
@@ -3600,6 +3606,7 @@ noscript{display:block;padding:16px}
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
+     "g": "Nicho 28 superior · puerta encima del ampulario (sueros)",
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     },
     {
@@ -3611,127 +3618,150 @@ noscript{display:block;padding:16px}
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
+     "g": "Nicho 28 superior · puerta encima del ampulario (sueros)",
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     },
     {
      "id": "csgs",
-     "t": "Calientasueros · Glucosalino 1/3 500 ml · 1 ud.",
+     "t": "Glucosalino 1/3 500 ml · 1 ud.",
      "motivos": [
       "Faltan unidades (reponer)",
       "Material caducado",
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
+     "g": "⬇ Calientasueros · Pared A, encima de la nevera",
+     "gc": "calor",
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     },
     {
      "id": "csrl",
-     "t": "Calientasueros · Ringer lactato 500 ml · 3 ud.",
+     "t": "Ringer lactato 500 ml · 3 ud.",
      "motivos": [
       "Faltan unidades (reponer)",
       "Material caducado",
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
+     "g": "⬇ Calientasueros · Pared A, encima de la nevera",
+     "gc": "calor",
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     },
     {
      "id": "csman",
-     "t": "Calientasueros · Manitol 20 % 250 ml · 2 ud.",
+     "t": "Manitol 20 % 250 ml · 2 ud.",
      "motivos": [
       "Faltan unidades (reponer)",
       "Material caducado",
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
+     "g": "⬇ Calientasueros · Pared A, encima de la nevera",
+     "gc": "calor",
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     },
     {
      "id": "cssf500",
-     "t": "Calientasueros · Suero fisiológico 0,9 % 500 ml · 3 ud.",
+     "t": "Suero fisiológico 0,9 % 500 ml · 3 ud.",
      "motivos": [
       "Faltan unidades (reponer)",
       "Material caducado",
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
+     "g": "⬇ Calientasueros · Pared A, encima de la nevera",
+     "gc": "calor",
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     },
     {
      "id": "cssf100",
-     "t": "Calientasueros · Suero fisiológico 0,9 % 100 ml · 2 ud.",
+     "t": "Suero fisiológico 0,9 % 100 ml · 2 ud.",
      "motivos": [
       "Faltan unidades (reponer)",
       "Material caducado",
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
+     "g": "⬇ Calientasueros · Pared A, encima de la nevera",
+     "gc": "calor",
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     },
     {
      "id": "csg50",
-     "t": "Calientasueros · Suero glucosado 50 % 100 ml · 1 ud.",
+     "t": "Suero glucosado 50 % 100 ml · 1 ud.",
      "motivos": [
       "Faltan unidades (reponer)",
       "Material caducado",
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
+     "g": "⬇ Calientasueros · Pared A, encima de la nevera",
+     "gc": "calor",
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     },
     {
      "id": "csg5",
-     "t": "Calientasueros · Suero glucosado 5 % 100 ml · 1 ud.",
+     "t": "Suero glucosado 5 % 100 ml · 1 ud.",
      "motivos": [
       "Faltan unidades (reponer)",
       "Material caducado",
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
+     "g": "⬇ Calientasueros · Pared A, encima de la nevera",
+     "gc": "calor",
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     },
     {
      "id": "cslav",
-     "t": "Calientasueros · Suero de lavado 250 ml · 2 ud.",
+     "t": "Suero de lavado 250 ml · 2 ud.",
      "motivos": [
       "Faltan unidades (reponer)",
       "Material caducado",
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
+     "g": "⬇ Calientasueros · Pared A, encima de la nevera",
+     "gc": "calor",
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     },
     {
      "id": "cspano",
-     "t": "Calientasueros · Paño estéril · 1 ud.",
+     "t": "Paño estéril · 1 ud.",
      "motivos": [
       "Faltan unidades (reponer)",
       "Material caducado",
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
+     "g": "⬇ Calientasueros · Pared A, encima de la nevera",
+     "gc": "calor",
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     },
     {
      "id": "csgorro",
-     "t": "Calientasueros · Gorro de neonato · 2 ud.",
+     "t": "Gorro de neonato · 2 ud.",
      "motivos": [
       "Faltan unidades (reponer)",
       "Material caducado",
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
+     "g": "⬇ Calientasueros · Pared A, encima de la nevera",
+     "gc": "calor",
      "nota": "Comprueba el número de unidades."
     },
     {
      "id": "cshemo",
-     "t": "Calientasueros · Sistema de hemoderivados · 2 ud.",
+     "t": "Sistema de hemoderivados · 2 ud.",
      "motivos": [
       "Faltan unidades (reponer)",
       "Material caducado",
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
+     "g": "⬇ Calientasueros · Pared A, encima de la nevera",
+     "gc": "calor",
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     }
    ],
@@ -4010,7 +4040,7 @@ function computeSections(){
   });
   if(!CTX.sinNicho){
   var nn=nichoInfo(n),base=(nn.extra||[]).concat(CFG.nichoItems.filter(function(x){return (nn.omitir||[]).indexOf(x.id)===-1;}));
-  var items=base.map(function(x){return {id:'n'+nn.n+'-'+x.id,g:x.g,t:x.t,ok:x.ok,notaLbl:x.notaLbl,ph:x.ph,motivos:x.motivos,detalleObl:x.detalleObl,nota:x.nota,soloApp:x.soloApp};});
+  var items=base.map(function(x){return {id:'n'+nn.n+'-'+x.id,g:x.g,gc:x.gc,t:x.t,ok:x.ok,notaLbl:x.notaLbl,ph:x.ph,motivos:x.motivos,detalleObl:x.detalleObl,nota:x.nota,soloApp:x.soloApp};});
   (nn.asoc||[]).forEach(function(a,i){items.push({id:'n'+nn.n+'-asoc'+i,t:a+': revisado',ok:'Hecho'});});
   items.forEach(function(it){
     var o=(nn.ov||{})[it.id.replace(/^n\d+-/,'')];
@@ -4311,7 +4341,7 @@ function render(){
     (sec.figs||[]).forEach(function(f){body.appendChild(figEl(f));});
     var lg='',wd={};
     sec.items.forEach(function(it){
-      if(it.g&&it.g!==lg)body.appendChild(h('div',{class:'grp'+(it.gc==='verde'?' verde':''),text:it.g}));
+      if(it.g&&it.g!==lg)body.appendChild(h('div',{class:'grp'+(it.gc==='verde'?' verde':(it.gc==='calor'?' calor':'')),text:it.g}));
       lg=it.g||'';
       if(it.rgrp){
         if(!wd[it.rgrp]){wd[it.rgrp]=1;body.appendChild(buildWheels(sec.items.filter(function(x){return x.rgrp===it.rgrp;})));}
@@ -4453,7 +4483,7 @@ function buildWheels(its){
 }
 
 function buildItem(it){
-  var box=h('div',{class:'item'+(it.rojo?' rojo':''),id:'it-'+it.id,'data-st':'pend'});
+  var box=h('div',{class:'item'+(it.rojo?' rojo':'')+(it.gc==='calor'?' calor':''),id:'it-'+it.id,'data-st':'pend'});
   if(it.tag)box.appendChild(h('div',{class:'tag',text:it.tag}));
   if(!(it.g&&it.g===it.t))box.appendChild(h('div',{class:'lbl',text:it.lblApp||it.t}));
   if(it.nota)box.appendChild(h('p',{class:'cap',text:it.nota,style:'margin:-4px 0 8px'}));
