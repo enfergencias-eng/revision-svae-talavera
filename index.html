@@ -577,6 +577,38 @@ noscript{display:block;padding:16px}
      "alerta": "INCIDENCIA: menos de 70 bar. La botella no es válida, hay que revisarla."
     },
     {
+     "id": "o2p3-l",
+     "g": "Oxígeno · botella pequeña 3 · puerta lateral",
+     "gc": "verde",
+     "t": "Bares",
+     "tipo": "num",
+     "max": 300,
+     "lleno": 200,
+     "unidad": "bar",
+     "auto": {
+      "nivel": "o2p3-n",
+      "umbral": 70
+     },
+     "nota": "Llena marca unos 200 bar (a veces algo más: pon lo que marque). Con 70 bar o más se marca solo «Más de 70 bar»; con 69 o menos, «Menos de 70 bar» y cuenta como incidencia.",
+     "soloApp": true
+    },
+    {
+     "id": "o2p3-n",
+     "g": "Oxígeno · botella pequeña 3 · puerta lateral",
+     "gc": "verde",
+     "t": "Nivel",
+     "tipo": "esc",
+     "niveles": [
+      "Más de 70 bar",
+      "Menos de 70 bar"
+     ],
+     "incNiv": [
+      1
+     ],
+     "notaOpc": true,
+     "alerta": "INCIDENCIA: menos de 70 bar. La botella no es válida, hay que revisarla."
+    },
+    {
      "id": "lds",
      "g": "Limpieza diaria de la cabina asistencial",
      "t": "Limpieza somera: superficies, sillones, reposabrazos, cinturones, barandillas y zonas de contacto",
