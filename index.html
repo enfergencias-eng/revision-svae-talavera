@@ -49,6 +49,7 @@ main{max-width:680px;margin:0 auto;padding:0 14px 40px}
 .sug button{display:block;width:100%;text-align:left;min-height:48px;padding:10px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--card);color:var(--ink);font:600 1rem/1.25 inherit;cursor:pointer}
 .sug button small{display:block;font-weight:400;color:var(--muted);margin-top:2px}
 .sug li:last-child button{border-bottom:0}
+.oficial{margin:8px 0 0;font-size:.85rem;color:var(--muted);font-style:italic}
 .artres{margin:12px 0 4px;font:700 1.1rem/1.3 var(--tit)}
 .banner{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--warnbg);color:var(--warnt);border:1.5px solid var(--gold);font-size:.92rem}
 .banner button{margin-top:8px}
@@ -1156,6 +1157,7 @@ noscript{display:block;padding:16px}
     "alt": "Listado de dotación de material del nicho 1",
     "cap": "Dotación del nicho 1 según la Gerencia («Bodega frontal»). Además, el Ambú de adulto del nicho 12, en la puerta de la izquierda."
    },
+   "oficial": "Bodega frontal",
    "omitir": [
     "cad"
    ]
@@ -1197,6 +1199,7 @@ noscript{display:block;padding:16px}
      "nota": "Comprueba el número de unidades."
     }
    ],
+   "oficial": "6. Zona de almacenaje (el nicho 6)",
    "titulo": "Nicho conjunto",
    "sub": "2, 3, 4, 5 y 6",
    "corto": "Nicho conjunto 2 a 6",
@@ -1663,6 +1666,7 @@ noscript{display:block;padding:16px}
      "nota": "Comprueba el número de unidades."
     }
    ],
+   "oficial": "Bodega 12",
    "omitir": [
     "cad"
    ]
@@ -1823,6 +1827,7 @@ noscript{display:block;padding:16px}
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     }
    ],
+   "oficial": "Bodega 13",
    "omitir": [
     "cad"
    ]
@@ -1928,6 +1933,7 @@ noscript{display:block;padding:16px}
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     }
    ],
+   "oficial": "Bodega 14",
    "omitir": [
     "cad"
    ]
@@ -2085,6 +2091,7 @@ noscript{display:block;padding:16px}
      "nota": "Material que hay en el nicho además del listado de la Gerencia."
     }
    ],
+   "oficial": "Bodega 15",
    "omitir": [
     "cad"
    ]
@@ -2319,6 +2326,7 @@ noscript{display:block;padding:16px}
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     }
    ],
+   "oficial": "Bodega 16",
    "omitir": [
     "cad"
    ]
@@ -2393,6 +2401,7 @@ noscript{display:block;padding:16px}
      "nota": "⏱ Comprueba el número de unidades y la caducidad. Paquetes de compresas estériles 5 · paquetes de gasas estériles 10 · gasa vaselinada (unidad) 5 · apósito absorbente adhesivo 10×15 cm 6 · apósito absorbente adhesivo 5×7,5 cm 5 · esparadrapo tipo Hypafix 5 cm 1 · venda crepé 10 cm × 10 m 1 · venda crepé 5 cm × 5 m 1 · empapadores de celulosa 2 · suero de lavado 250 ml 1 · apósito hemostático nasal 8,5–10 cm 1 · Espongostan 7×20 cm 1 · esponja 2 · frío químico 1."
     }
    ],
+   "oficial": "Bodega 17",
    "omitir": [
     "cad"
    ]
@@ -2649,6 +2658,7 @@ noscript{display:block;padding:16px}
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     }
    ],
+   "oficial": "Bodega 18",
    "omitir": [
     "cad"
    ]
@@ -2963,6 +2973,7 @@ noscript{display:block;padding:16px}
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     }
    ],
+   "oficial": "Cajón 23",
    "omitir": [
     "cad"
    ]
@@ -3209,6 +3220,7 @@ noscript{display:block;padding:16px}
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     }
    ],
+   "oficial": "Cajón 24",
    "omitir": [
     "cad"
    ]
@@ -3322,6 +3334,7 @@ noscript{display:block;padding:16px}
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     }
    ],
+   "oficial": "Cajón 25",
    "omitir": [
     "cad"
    ]
@@ -3566,6 +3579,7 @@ noscript{display:block;padding:16px}
      "nota": "⏱ Comprueba el número de unidades y la caducidad."
     }
    ],
+   "oficial": "Bodega 21 + Calienta-sueros (nº 20)",
    "omitir": [
     "cad"
    ],
@@ -4004,7 +4018,7 @@ function abrirBuscarNicho(){
   var lista=[];
   CFG.nichos.forEach(function(x){
     if(x.conj)x.conj.forEach(function(k){lista.push({n:k,base:x.n,t:'Nicho '+k+' (va en el nicho conjunto 2 a 6)'});});
-    else lista.push({n:x.n,base:x.n,t:x.nombre});
+    else lista.push({n:x.n,base:x.n,t:x.nombre+(x.oficial?' — '+x.oficial+' (GUETS)':'')});
   });
   lista.sort(function(a,b){return a.n-b.n;});
   lista.forEach(function(o){sel.appendChild(h('option',{value:String(o.base)+'|'+o.n,text:o.t}));});
@@ -4013,6 +4027,7 @@ function abrirBuscarNicho(){
     zona.textContent='';
     if(!sel.value)return;
     var nn=nichoInfo(parseInt(sel.value.split('|')[0],10));
+    if(nn.oficial)zona.appendChild(h('p',{class:'oficial',text:'Nombre oficial: '+nn.oficial+' (GUETS)'}));
     figNicho(nn).forEach(function(f){if(!f.foto)f.titulo='Dónde está (el recuadro rojo parpadea)';zona.appendChild(figEl(f));});
   });
   var cerrar=function(){ov.remove();document.removeEventListener('keydown',esc);var b=$('bnicho');if(b)b.focus();};
@@ -4057,6 +4072,7 @@ function abrirBuscarArticulo(){
     lista.hidden=true;zona.textContent='';
     var nn=nichoInfo(a.n);
     zona.appendChild(h('p',{class:'artres',text:a.t+(a.dentro?' (dentro de: '+a.dentro+')':'')+' → '+(nn.titulo||nn.nombre)}));
+    if(nn.oficial)zona.appendChild(h('p',{class:'oficial',text:'Nombre oficial: '+nn.oficial+' (GUETS)'}));
     figNicho(nn).forEach(function(f){if(!f.foto)f.titulo='Dónde está (el recuadro rojo parpadea)';zona.appendChild(figEl(f));});
   };
   inp.addEventListener('input',function(){
@@ -4068,7 +4084,7 @@ function abrirBuscarArticulo(){
     if(!res.length){lista.hidden=false;lista.appendChild(h('li',{},[h('button',{type:'button',disabled:true,text:'No lo encuentro. Puede que su nicho aún no tenga listado.'})]));return;}
     res.slice(0,12).forEach(function(a){
       var nn=nichoInfo(a.n);
-      lista.appendChild(h('li',{},[h('button',{type:'button',onclick:function(){inp.value=a.t;mostrar(a);}},[document.createTextNode(a.t),h('small',{text:(a.dentro?'Dentro de: '+a.dentro+' · ':'')+(nn.titulo||nn.nombre)})])]));
+      lista.appendChild(h('li',{},[h('button',{type:'button',onclick:function(){inp.value=a.t;mostrar(a);}},[document.createTextNode(a.t),h('small',{text:(a.dentro?'Dentro de: '+a.dentro+' · ':'')+(nn.titulo||nn.nombre)+(nn.oficial?' · '+nn.oficial+' (GUETS)':'')})])]));
     });
     lista.hidden=false;
   });
@@ -4135,6 +4151,7 @@ function render(){
       body.appendChild(sel);
       if(CTX.over)body.appendChild(h('div',{class:'warn',text:'Has cambiado el nicho: según el calendario tocaba '+nichoEt(CTX.auto)+'. Se indicará en el informe.'}));
     }
+    if(sec.nicho&&CTX.nicho!=null&&nichoInfo(CTX.nicho).oficial)body.appendChild(h('p',{class:'oficial',text:'Nombre oficial: '+nichoInfo(CTX.nicho).oficial+' (GUETS)'}));
     (sec.figs||[]).forEach(function(f){body.appendChild(figEl(f));});
     var lg='',wd={};
     sec.items.forEach(function(it){
@@ -4459,6 +4476,7 @@ function nichoImg(){
   var f=figNicho(nichoInfo(CTX.nicho))[0];
   if(!f||!f.p||!CFG.paredes[f.p])return Promise.resolve(null);
   var cap=String(f.cap||'').replace(/\s*Revisa (la|las) [^.]*parpade[a-z]*\.?/i,'').trim();
+  var ofi=nichoInfo(CTX.nicho).oficial;if(ofi)cap+=(cap?' ':'')+'Nombre oficial: '+ofi+' (GUETS).';
   return new Promise(function(res){
     var done=false,fin=function(v){if(!done){done=true;res(v);}};
     var im=new Image();
