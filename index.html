@@ -35,13 +35,21 @@ header{position:relative;overflow:hidden;display:flex;flex-direction:column;alig
 header h1{position:relative;margin:16px 0 0;font:700 clamp(1.7rem,8.2vw,2.5rem)/1.05 var(--tit);text-transform:uppercase;letter-spacing:.07em;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.35)}
 header p{position:relative;margin:8px 0 0;color:var(--gold);font:700 .95rem/1.2 var(--tit);letter-spacing:.06em;text-transform:uppercase}
 main{max-width:680px;margin:0 auto;padding:0 14px 40px}
-.bnicho{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:5;display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border:2px solid var(--gold);border-radius:12px;background:var(--gold);color:#0c2447;font:700 .9rem/1.1 var(--tit);box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer}
+.btop{position:relative;z-index:5;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;width:100%;max-width:560px;margin:-6px 0 12px}
+.bnicho{display:flex;justify-content:center;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border:2px solid var(--gold);border-radius:12px;background:var(--gold);color:#0c2447;font:700 .9rem/1.1 var(--tit);box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer}
 .bnicho:active{transform:translateY(1px)}
 #bn-ov{position:fixed;inset:0;z-index:50;background:rgba(4,17,43,.72);display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 10px 14px;overflow-y:auto}
 #bn-ov .bnbox{width:100%;max-width:600px;background:var(--card);color:var(--ink);border-radius:16px;padding:14px 14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 #bn-ov .bnhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 #bn-ov h2{margin:0;font:700 1.25rem/1.2 var(--tit);text-transform:uppercase;letter-spacing:.04em}
 #bn-ov select{width:100%;font-size:1.05rem}
+#bn-ov input[type=search]{width:100%;font-size:1.1rem}
+.sug{list-style:none;margin:8px 0 0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sug li{margin:0}
+.sug button{display:block;width:100%;text-align:left;min-height:48px;padding:10px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--card);color:var(--ink);font:600 1rem/1.25 inherit;cursor:pointer}
+.sug button small{display:block;font-weight:400;color:var(--muted);margin-top:2px}
+.sug li:last-child button{border-bottom:0}
+.artres{margin:12px 0 4px;font:700 1.1rem/1.3 var(--tit)}
 .banner{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--warnbg);color:var(--warnt);border:1.5px solid var(--gold);font-size:.92rem}
 .banner button{margin-top:8px}
 #bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;margin:0 -14px;padding:8px 14px;background:rgba(230,238,250,.96);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -195,12 +203,12 @@ noscript{display:block;padding:16px}
 </head>
 <body>
 <header>
+  <div class="btop"><button type="button" class="bnicho" id="bnicho" aria-haspopup="dialog">🔍 Buscar nicho</button><button type="button" class="bnicho" id="barticulo" aria-haspopup="dialog">🔎 Buscar artículo</button></div>
   <div class="logorow">
     <svg class="ecg vf" viewBox="0 0 200 88" preserveAspectRatio="none" role="img" aria-label="Fibrilación ventricular"><path d="M0 44 C5.4 44.0 5.4 22.5 10.7 22.5 C16.3 22.5 16.3 64.2 21.8 64.2 C26.5 64.2 26.5 33.9 31.2 33.9 C34.9 33.9 34.9 78.8 38.6 78.8 C44.5 78.8 44.5 35.5 50.5 35.5 C54.2 35.5 54.2 50.8 58.0 50.8 C63.3 50.8 63.3 24.5 68.7 24.5 C74.8 24.5 74.8 63.1 80.8 63.1 C85.4 63.1 85.4 12.3 90.0 12.3 C96.4 12.3 96.4 54.9 102.7 54.9 C106.5 54.9 106.5 24.7 110.3 24.7 C115.3 24.7 115.3 71.5 120.4 71.5 C124.7 71.5 124.7 22.2 129.0 22.2 C134.1 22.2 134.1 56.6 139.2 56.6 C143.8 56.6 143.8 38.5 148.4 38.5 C154.9 38.5 154.9 50.1 161.4 50.1 C165.2 50.1 165.2 24.4 168.9 24.4 C174.2 24.4 174.2 54.4 179.5 54.4 C185.6 54.4 185.6 31.5 191.6 31.5 C195.8 31.5 195.8 49.7 200.0 49.7"/></svg>
     <img class="logo" id="logo" alt="Logotipo SVAE Talavera" width="160" height="160">
     <svg class="ecg rs" viewBox="0 0 200 88" preserveAspectRatio="none" role="img" aria-label="Ritmo sinusal"><path d="M0 44 H8 C11 36 17 36 20 44 H28 L31 49 L36 6 L41 60 L45 44 H58 C63 28 76 28 81 44 H100 H108 C111 36 117 36 120 44 H128 L131 49 L136 6 L141 60 L145 44 H158 C163 28 176 28 181 44 H200"/></svg>
   </div>
-  <button type="button" class="bnicho" id="bnicho" aria-haspopup="dialog">🔍 Buscar nicho</button>
   <h1>Revisión de unidad</h1><p id="sub"></p>
 </header>
 <main id="app"></main>
@@ -3029,6 +3037,64 @@ function abrirBuscarNicho(){
   sel.focus();
 }
 (function(){var b=document.getElementById('bnicho');if(b)b.addEventListener('click',abrirBuscarNicho);})();
+/* ---------- buscar artículo: escribe parte del nombre y te dice en qué nicho está ---------- */
+function sinTildes(t){return ' '+String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ]+/g,' ');}
+var ARTS=null;
+function indiceArticulos(){
+  if(ARTS)return ARTS;
+  ARTS=[];
+  CFG.nichos.forEach(function(nn){
+    (nn.extra||[]).forEach(function(x){
+      var tit=String(x.t||'').replace(/\s*·\s*\d+ ud\.$/,'');
+      ARTS.push({t:x.t,n:nn.n,dentro:'',k:sinTildes(x.t)});
+      var nota=String(x.nota||'').replace(/^⏱?\s*Comprueba[^.]*\.\s*/,'').replace(/^Comprueba[^.]*\.\s*/,'');
+      if(nota&&/·/.test(nota)&&/^(Kit|Caja)/.test(x.t))nota.replace(/\.$/,'').split(' · ').forEach(function(c){
+        c=c.trim();c=c.charAt(0).toUpperCase()+c.slice(1);if(c)ARTS.push({t:c,n:nn.n,dentro:tit,k:sinTildes(c+' '+tit)});
+      });
+    });
+    (nn.asoc||[]).forEach(function(a){ARTS.push({t:a,n:nn.n,dentro:'',k:sinTildes(a)});});
+  });
+  return ARTS;
+}
+function abrirBuscarArticulo(){
+  var old=$('bn-ov');if(old)old.remove();
+  var inp=h('input',{type:'search',id:'ba-q',placeholder:'Ej.: torniquete, aguja, sonda…',autocomplete:'off','aria-label':'Artículo que buscas'});
+  var lista=h('ul',{class:'sug',id:'ba-sug',hidden:true});
+  var zona=h('div',{id:'bn-zona'});
+  var mostrar=function(a){
+    lista.hidden=true;zona.textContent='';
+    var nn=nichoInfo(a.n);
+    zona.appendChild(h('p',{class:'artres',text:a.t+(a.dentro?' (dentro de: '+a.dentro+')':'')+' → '+(nn.titulo||nn.nombre)}));
+    figNicho(nn).forEach(function(f){if(!f.foto)f.titulo='Dónde está (el recuadro rojo parpadea)';zona.appendChild(figEl(f));});
+  };
+  inp.addEventListener('input',function(){
+    var q=sinTildes(inp.value).trim();zona.textContent='';lista.textContent='';
+    if(q.length<2){lista.hidden=true;return;}
+    var pal=q.split(/\s+/);
+    var res=indiceArticulos().filter(function(a){return pal.every(function(w){return a.k.indexOf(' '+w)!==-1;});});
+    res.sort(function(a,b){var pa=a.k.indexOf(' '+pal[0]),pb=b.k.indexOf(' '+pal[0]);return (a.dentro?1:0)-(b.dentro?1:0)||(pa===0?0:1)-(pb===0?0:1)||a.n-b.n;});
+    if(!res.length){lista.hidden=false;lista.appendChild(h('li',{},[h('button',{type:'button',disabled:true,text:'No lo encuentro. Puede que su nicho aún no tenga listado.'})]));return;}
+    res.slice(0,12).forEach(function(a){
+      var nn=nichoInfo(a.n);
+      lista.appendChild(h('li',{},[h('button',{type:'button',onclick:function(){inp.value=a.t;mostrar(a);}},[document.createTextNode(a.t),h('small',{text:(a.dentro?'Dentro de: '+a.dentro+' · ':'')+(nn.titulo||nn.nombre)})])]));
+    });
+    lista.hidden=false;
+  });
+  var cerrar=function(){ov.remove();document.removeEventListener('keydown',esc);var b=$('barticulo');if(b)b.focus();};
+  var esc=function(e){if(e.key==='Escape')cerrar();};
+  var ov=h('div',{id:'bn-ov',role:'dialog','aria-modal':'true','aria-label':'Buscar artículo'},[
+    h('div',{class:'bnbox'},[
+      h('div',{class:'bnhead'},[h('h2',{text:'Buscar artículo'}),h('button',{type:'button',class:'small',text:'Cerrar ✕',onclick:function(){cerrar();}})]),
+      h('label',{for:'ba-q',text:'¿Qué buscas? Escribe al menos 2 letras'}),inp,lista,zona,
+      h('p',{class:'hint',text:'Solo encuentra el material de los nichos que ya tienen su listado.'})
+    ])
+  ]);
+  ov.addEventListener('click',function(e){if(e.target===ov)cerrar();});
+  document.addEventListener('keydown',esc);
+  document.body.appendChild(ov);
+  inp.focus();
+}
+(function(){var b=document.getElementById('barticulo');if(b)b.addEventListener('click',abrirBuscarArticulo);})();
 function render(){
   recompute();
   var app=$('app');app.textContent='';
