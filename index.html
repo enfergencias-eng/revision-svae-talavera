@@ -2909,7 +2909,19 @@ noscript{display:block;padding:16px}
     "w": 21.6,
     "h": 9.9
    },
-   "cap": "Panel lateral derecho · la puerta de arriba a la derecha, encima del ampulario. Revisa la zona que parpadea.",
+   "cap": "Panel lateral derecho · la puerta de arriba a la derecha, encima del ampulario. El nicho 28 también incluye el calientasueros, que está en la Pared A, justo encima de la nevera (imagen de abajo).",
+   "fig2": {
+    "p": "A",
+    "box": {
+     "l": 17.5,
+     "t": 70.5,
+     "w": 18.0,
+     "h": 8.5
+    },
+    "alt": "calientasueros",
+    "titulo": "Y también el calientasueros (el recuadro rojo parpadea)",
+    "cap": "Pared A · el calientasueros, justo encima de la nevera. Forma parte del nicho 28."
+   },
    "fotoMat": {
     "img": "img/nicho-28-listado.jpg",
     "t": "Ver listado de material (Gerencia)",
@@ -3216,7 +3228,9 @@ function figNicho0(nn){
   }
   if(nn.box){
     var pp=CFG.paredes[nn.p];
-    return [{p:nn.p,box:nn.box,alt:'Zona a revisar: '+nn.nombre,cap:nn.cap||(pp.t+' · '+nn.nombre+(nn.nota?'. '+nn.nota:'')),titulo:'Zona que toca revisar (el recuadro rojo parpadea)'}];
+    var r=[{p:nn.p,box:nn.box,alt:'Zona a revisar: '+nn.nombre,cap:nn.cap||(pp.t+' · '+nn.nombre+(nn.nota?'. '+nn.nota:'')),titulo:'Zona que toca revisar (el recuadro rojo parpadea)'}];
+    if(nn.fig2)r.push({p:nn.fig2.p,box:nn.fig2.box,alt:'Zona a revisar: '+(nn.fig2.alt||nn.nombre),cap:nn.fig2.cap||'',titulo:nn.fig2.titulo||'Y también aquí (el recuadro rojo parpadea)'});
+    return r;
   }
   if(!nn.p)return [];
   var p=CFG.paredes[nn.p];
