@@ -72,6 +72,15 @@ main{max-width:680px;margin:0 auto;padding:0 14px 40px}
 @media (prefers-reduced-motion:reduce){.sec[data-t="nicho"]>summary,.sec[data-t="nicho"]>summary .ttlw,.card.nichocard{animation:none}.card.nichocard{box-shadow:0 0 0 3px #fff,0 0 18px 6px rgba(227,0,15,.7)}}
 .sec[data-t="limpieza"]>summary{background:linear-gradient(135deg,#0b2a5c,#1b4a8a);border-bottom-color:var(--gold)}
 .sec.rojo>summary{background:linear-gradient(135deg,#a5130d,#d6241c);border-bottom-color:#ffd0cc}
+.sec[data-t="limpieza"]>summary{color:#0c2447;min-height:116px;padding:18px 10px;border-bottom-color:#0b2a5c;animation:lext .85s ease-in-out infinite}
+.sec.rojo[data-t="limpieza"]>summary{color:#fff;border-bottom-color:#7a0b06;animation:lsab .85s ease-in-out infinite}
+.sec[data-t="limpieza"]>summary .ttlw{animation:ntxt 1.7s ease-in-out infinite}
+@keyframes lext{0%,50%{background:#00d5ff}51%,100%{background:#b8f4ff}}
+@keyframes lsab{0%,50%{background:#e3000f}51%,100%{background:#ff8a00}}
+.chip.lchip{animation:blinkr .9s ease-in-out infinite}
+.sec[data-t="limpieza"]>summary .kick{color:#0c2447}
+.sec.rojo[data-t="limpieza"]>summary .kick{color:#fff}
+@media (prefers-reduced-motion:reduce){.sec[data-t="limpieza"]>summary,.sec[data-t="limpieza"]>summary .ttlw,.chip.lchip{animation:none}}
 .sec>summary::-webkit-details-marker{display:none}
 .sec>summary .ttlw{display:block;min-width:0}
 .sec>summary .kick{display:block;font:700 .74rem/1.2 var(--tit);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:.95}
@@ -234,7 +243,7 @@ noscript{display:block;padding:16px}
   "Falta material (reponer)",
   "Equipo averiado o no funciona"
  ],
- "inicio": "2026-11-22",
+ "inicio": "2026-11-16",
  "ciclo": 25,
  "orden": [
   1,
@@ -4630,10 +4639,11 @@ noscript{display:block;padding:16px}
   {
    "id": "lun",
    "cuando": "lunes",
-   "t": "Limpieza exterior de la ambulancia",
-   "chip": "Limpieza exterior",
+   "t": "Limpieza exterior del vehículo",
+   "chip": "Limpieza exterior del vehículo",
    "rojo": false,
-   "ok": "Hecho"
+   "ok": "Hecho",
+   "nota": "Hoy no hay nicho: la limpieza exterior lo sustituye"
   },
   {
    "id": "sab",
@@ -4643,7 +4653,7 @@ noscript{display:block;padding:16px}
    "rojo": true,
    "ok": "Hecho",
    "tag": "LIMPIEZA MENSUAL",
-   "nota": "Realizada por todos los componentes del equipo"
+   "nota": "Realizada por todos los componentes del equipo. Hoy no hay nicho: la limpieza profunda lo sustituye"
   }
  ]
 }
@@ -4695,7 +4705,10 @@ function dayInfo(iso){
     mm++;if(mm>12){mm=1;yy++;}
   }
   /* nd: días de rotación de nichos; cada último sábado de mes (limpieza profunda, sin nicho) aplaza la rotación un día, así no se pierde ningún nicho */
-  return {y:y,mo:mo,d:d,days:days,nd:days-cnt,dow:dow,lastSat:(dow===6&&d+7>dim)};
+  /* cada lunes (limpieza exterior del vehículo, sin nicho) también aplaza la rotación un día */
+  var mon=0;for(var k=0;k<days;k++){if(new Date(t0+k*864e5).getUTCDay()===1)mon++;}
+  var ls=(dow===6&&d+7>dim);
+  return {y:y,mo:mo,d:d,days:days,nd:days-cnt-mon,dow:dow,lastSat:ls,lunes:(dow===1),sinNicho:(ls||dow===1)};
 }
 function fmtLong(di){return DIAS[di.dow]+' '+di.d+' de '+MESES[di.mo-1]+' de '+di.y;}
 function nichoEt(n){var q=nichoInfo(n);return q.et?q.et:(q.conj?'el '+q.nombre.toLowerCase():'el nicho '+n);}
@@ -4876,7 +4889,7 @@ function computeSections(){
   var auto=ord[mod(di.nd,ord.length)];
   var sel=parseInt(S.nicho,10);
   var n=(ord.indexOf(sel)!==-1)?sel:auto;
-  CTX=di.lastSat?{di:di,auto:auto,nicho:null,over:false,sinNicho:true}:{di:di,auto:auto,nicho:n,over:(n!==auto)};
+  CTX=di.sinNicho?{di:di,auto:auto,nicho:null,over:false,sinNicho:true}:{di:di,auto:auto,nicho:n,over:(n!==auto)};
   var secs=[];
   CFG.bloques.forEach(function(b){
     var items=[];
@@ -4907,7 +4920,7 @@ function computeSections(){
       li.push({id:'lim-'+l.id,t:l.t,rojo:!!l.rojo,nota:l.nota||'',tag:l.tag||'',ok:l.ok,chip:l.chip});
     }
   });
-  if(li.length)secs.push({id:'limpieza',tema:'limpieza',kicker:'Limpieza especial',titulo:li.map(function(x){return x.chip;}).join(' + '),pdf:'Limpieza especial',items:li,rojo:li.some(function(x){return x.rojo;})});
+  if(li.length)secs.push({id:'limpieza',tema:'limpieza',kicker:'Hoy, en lugar del nicho',titulo:li.map(function(x){return x.chip;}).join(' + '),pdf:'Limpieza especial',items:li,rojo:li.some(function(x){return x.rojo;})});
   return secs;
 }
 function recompute(){
@@ -5164,7 +5177,7 @@ function render(){
     CTX.sinNicho?null:h('span',{class:'chip',text:(function(){var q=nichoInfo(CTX.nicho);return (q.titulo||q.nombre)+(q.sub?' · '+q.sub:'');})()})
   ]);
   CFG.limpiezas.forEach(function(l){
-    if((l.cuando==='lunes'&&CTX.di.dow===1)||(l.cuando==='ultimoSabado'&&CTX.di.lastSat))chips.appendChild(h('span',{class:'chip'+(l.rojo?' red':''),text:l.chip}));
+    if((l.cuando==='lunes'&&CTX.di.dow===1)||(l.cuando==='ultimoSabado'&&CTX.di.lastSat))chips.appendChild(h('span',{class:'chip lchip'+(l.rojo?' red':''),text:l.chip}));
   });
   app.appendChild(h('section',{class:'card'},[h('h2',{text:'Datos de la guardia'}),h('div',{class:'body'},[
     h('div',{class:'row2'},[
@@ -5173,7 +5186,7 @@ function render(){
     ]),
     h('p',{class:'hint',text:'La fecha y la hora se ponen solas con el momento de la revisión. Puedes cambiarlas si hace falta.'}),
     h('p',{class:'hoyt',text:'Hoy, '+fmtLong(CTX.di)+', toca:'}),chips,
-    CTX.sinNicho?h('p',{class:'hint',text:'Hoy no toca revisar ningún nicho: es el día de la limpieza profunda.'}):null
+    CTX.sinNicho?h('p',{class:'hint',text:'Hoy no toca revisar ningún nicho: es el día de la '+(CTX.di.lunes?'limpieza exterior del vehículo.':'limpieza profunda.')}):null
   ])]));
   app.appendChild(buildCrewCard());
 
@@ -5206,7 +5219,7 @@ function render(){
       h('summary',null,[h('span',{class:'arr','aria-hidden':'true'}),
         h('span',{class:'ttlw'},[sec.kicker?h('span',{class:'kick',text:sec.kicker}):null,h('span',{class:'ttl',text:sec.titulo}),sec.sub?h('span',{class:'subt',text:sec.sub}):null]),
         h('span',{class:'cnt',id:'cnt-'+sec.id})]),body]);
-    app.appendChild(h('section',{class:'card'+(sec.nicho?' nichocard':'')},[d]));
+    app.appendChild(h('section',{class:'card'+((sec.nicho||sec.tema==='limpieza')?' nichocard':'')},[d]));
   });
 
   /* observaciones */
@@ -5470,7 +5483,7 @@ function incidencias(){
   return out;
 }
 function nichoTexto(){
-  if(CTX.sinNicho)return 'Hoy no toca nicho: limpieza profunda';
+  if(CTX.sinNicho)return 'Hoy no toca nicho: '+(CTX.di.lunes?'limpieza exterior del vehículo':'limpieza profunda');
   var nn=nichoInfo(CTX.nicho);
   return nn.nombre+(CTX.over?' (tocaba '+nichoEt(CTX.auto)+')':'');
 }
