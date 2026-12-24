@@ -234,11 +234,12 @@ noscript{display:block;padding:16px}
   "Falta material (reponer)",
   "Equipo averiado o no funciona"
  ],
- "inicio": "2026-11-24",
- "ciclo": 24,
+ "inicio": "2026-11-22",
+ "ciclo": 25,
  "orden": [
   1,
   2,
+  4,
   7,
   8,
   9,
@@ -1228,13 +1229,13 @@ noscript{display:block;padding:16px}
   {
    "n": 2,
    "p": "A",
-   "nombre": "Nicho conjunto 2, 3, 4, 5 y 6",
+   "nombre": "Nicho conjunto 2 y 3",
    "asoc": [],
    "fotoMat": {
     "img": "img/nicho-2-6-listado.jpg",
     "t": "Ver listado de material (Gerencia)",
     "alt": "Listado de dotación de material de los nichos 2 y 6",
-    "cap": "Dotación según la Gerencia: arriba, el nicho 2 («Armario 2»); abajo, el nicho 6 («Zona de almacenaje»)."
+    "cap": "Dotación según la Gerencia: arriba, el nicho 2 («Armario 2»). (Abajo, el nicho 6, que se revisa otro día con los nichos 4 y 5.)"
    },
    "extra": [
     {
@@ -1332,7 +1333,57 @@ noscript{display:block;padding:16px}
      ],
      "g": "Nicho 2 · Armario 2",
      "nota": "Comprueba el número de unidades."
+    }
+   ],
+   "oficial": "Armario 2 (el nicho 2)",
+   "titulo": "Nicho conjunto",
+   "sub": "2 y 3",
+   "corto": "Nicho conjunto 2 y 3",
+   "conj": [
+    2,
+    3
+   ],
+   "boxes": [
+    {
+     "l": 59.6,
+     "t": 14.6,
+     "w": 19.6,
+     "h": 23.9
+    }
+   ],
+   "cap": "Pared A · los cajones 2 y 3 (a la derecha, arriba). Revisa la zona que parpadea.",
+   "ov": {
+    "cad": {
+     "t": "Material revisado: caducidades, baterías y fungible",
+     "motivos": [
+      "Sin batería",
+      "No funciona, defectuoso o no enciende",
+      "No hay repuesto de fungible",
+      "Material caducado",
+      "Material deteriorado o roto",
+      "Falta material (reponer)",
+      "No hay stock en el almacén"
+     ],
+     "notaLbl": "Incidencia (obligatorio): qué material o equipo y qué le ocurre",
+     "ph": "Qué material o equipo y en qué nicho"
     },
+    "lim": {
+     "t": "Limpieza de los nichos realizada"
+    }
+   }
+  },
+  {
+   "n": 4,
+   "p": "A",
+   "nombre": "Nicho conjunto 4, 5 y 6",
+   "asoc": [],
+   "fotoMat": {
+    "img": "img/nicho-2-6-listado.jpg",
+    "t": "Ver listado de material (Gerencia)",
+    "alt": "Listado de dotación de material de los nichos 2 y 6",
+    "cap": "Dotación según la Gerencia: abajo, el nicho 6 («Zona de almacenaje»). (Arriba, el nicho 2, que se revisa otro día con el nicho 3.)"
+   },
+   "extra": [
     {
      "id": "n6cuna",
      "t": "Cuña · 1 ud.",
@@ -1358,13 +1409,11 @@ noscript{display:block;padding:16px}
      "nota": "Comprueba el número de unidades."
     }
    ],
-   "oficial": "Armario 2 (el nicho 2) · 6. Zona de almacenaje (el nicho 6)",
+   "oficial": "6. Zona de almacenaje (el nicho 6)",
    "titulo": "Nicho conjunto",
-   "sub": "2, 3, 4, 5 y 6",
-   "corto": "Nicho conjunto 2 a 6",
+   "sub": "4, 5 y 6",
+   "corto": "Nicho conjunto 4, 5 y 6",
    "conj": [
-    2,
-    3,
     4,
     5,
     6
@@ -1372,9 +1421,9 @@ noscript{display:block;padding:16px}
    "boxes": [
     {
      "l": 59.6,
-     "t": 14.6,
+     "t": 38.5,
      "w": 19.6,
-     "h": 36.0
+     "h": 12.1
     },
     {
      "l": 46.0,
@@ -1383,7 +1432,7 @@ noscript{display:block;padding:16px}
      "h": 16.8
     }
    ],
-   "cap": "Pared A · los cajones 2, 3, 4 y 5 (a la derecha, arriba) y el nicho 6 (abajo, en el centro). Revisa las dos zonas que parpadean.",
+   "cap": "Pared A · los cajones 4 y 5 (a la derecha, debajo del 3) y el nicho 6 (abajo, en el centro). Revisa las dos zonas que parpadean.",
    "ov": {
     "cad": {
      "t": "Material revisado: caducidades, baterías y fungible",
@@ -5007,7 +5056,7 @@ function abrirBuscarNicho(){
   sel.appendChild(h('option',{value:'',text:'Elige un nicho…'}));
   var lista=[];
   CFG.nichos.forEach(function(x){
-    if(x.conj)x.conj.forEach(function(k){lista.push({n:k,base:x.n,t:'Nicho '+k+' (va en el nicho conjunto 2 a 6)'});});
+    if(x.conj)x.conj.forEach(function(k){lista.push({n:k,base:x.n,t:'Nicho '+k+' (va en el '+(x.corto||x.nombre).toLowerCase()+')'});});
     else lista.push({n:x.n,base:x.n,t:x.nombre+(x.oficial?' — '+x.oficial+' (GUETS)':'')});
   });
   lista.sort(function(a,b){return a.n-b.n;});
