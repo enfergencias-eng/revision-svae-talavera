@@ -81,6 +81,19 @@ main{max-width:680px;margin:0 auto;padding:0 14px 40px}
 .sec[data-t="limpieza"]>summary .kick{color:#0c2447}
 .sec.rojo[data-t="limpieza"]>summary .kick{color:#fff}
 @media (prefers-reduced-motion:reduce){.sec[data-t="limpieza"]>summary,.sec[data-t="limpieza"]>summary .ttlw,.chip.lchip{animation:none}}
+.cadtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.cadbtn{background:#fff;border:2px solid #0b2a5c;color:#0b2a5c;font-weight:700}
+.cadinfo{font-weight:800;font-size:.95rem;color:#0c2447}
+.cadrow{display:flex;gap:8px;margin:0 0 10px;align-items:center}.cadrow[hidden]{display:none}
+.cadrow select{flex:1;min-width:0;font-size:1.05rem;padding:11px 8px;border-radius:10px;border:2px solid #0b2a5c;background:#fff;color:#0c2447}
+.item.cad-r{animation:cadr 1s ease-in-out infinite}
+.item.cad-n{animation:cadn 1.3s ease-in-out infinite}
+.item.cad-a{animation:cada 1.7s ease-in-out infinite}
+.item.cad-v{background:#c6f1cc!important}
+@keyframes cadr{0%,50%{background:#ff4d42}51%,100%{background:#ffd9d6}}
+@keyframes cadn{0%,50%{background:#ff9f1a}51%,100%{background:#ffe6c4}}
+@keyframes cada{0%,50%{background:#ffe033}51%,100%{background:#fff8cf}}
+@media (prefers-reduced-motion:reduce){.item.cad-r,.item.cad-n,.item.cad-a{animation:none}.item.cad-r{background:#ff9a93!important}.item.cad-n{background:#ffc874!important}.item.cad-a{background:#ffec80!important}}
 .sec>summary::-webkit-details-marker{display:none}
 .sec>summary .ttlw{display:block;min-width:0}
 .sec>summary .kick{display:block;font:700 .74rem/1.2 var(--tit);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:.95}
@@ -5348,11 +5361,38 @@ function buildWheels(its){
   return wrap;
 }
 
+/* ---------- caducidad por artículo (se guarda en este móvil) ---------- */
+var CADK='svae-cad-v1',CAD={};try{CAD=JSON.parse(localStorage.getItem(CADK)||'{}')||{};}catch(e){CAD={};}
+function cadSave(){try{localStorage.setItem(CADK,JSON.stringify(CAD));}catch(e){}}
+var CMESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function cadOk(it){return /^n\d/.test(it.id)&&typeof it.nota==='string'&&it.nota.indexOf('\u23f1')===0;}
+function cadNivel(v){var p=v.split('-'),d=new Date(),m=(+p[0])*12+(+p[1]-1)-(d.getFullYear()*12+d.getMonth());return {m:m,c:m<=1?'r':m<=6?'n':m<=12?'a':'v'};}
+function cadEl(it,box){
+  var info=h('span',{class:'cadinfo'});
+  var ms=h('select',{'aria-label':'Mes de caducidad'}),ys=h('select',{'aria-label':'Año de caducidad'});
+  ms.appendChild(h('option',{value:'',text:'Mes'}));
+  CMESES.forEach(function(n,i){ms.appendChild(h('option',{value:(i<9?'0':'')+(i+1),text:n}));});
+  var y0=new Date().getFullYear();ys.appendChild(h('option',{value:'',text:'Año'}));
+  for(var y=y0-1;y<=y0+8;y++)ys.appendChild(h('option',{value:String(y),text:String(y)}));
+  function paint(){
+    var v=CAD[it.id];box.classList.remove('cad-r','cad-n','cad-a','cad-v');
+    if(!v){info.textContent='';return;}
+    var p=v.split('-'),n=cadNivel(v);ys.value=p[0];ms.value=p[1];box.classList.add('cad-'+n.c);
+    info.textContent='Caduca: '+CMESES[+p[1]-1]+' '+p[0]+' · '+(n.m<0?'¡CADUCADO!':n.m===0?'este mes':n.m===1?'el mes que viene':'faltan '+n.m+' meses');
+  }
+  function ch(){if(ms.value&&ys.value){CAD[it.id]=ys.value+'-'+ms.value;cadSave();row.hidden=true;}paint();}
+  ms.addEventListener('change',ch);ys.addEventListener('change',ch);
+  var row=h('div',{class:'cadrow',hidden:true},[ms,ys,h('button',{type:'button',class:'small',text:'Quitar',onclick:function(){delete CAD[it.id];cadSave();ms.value='';ys.value='';paint();}})]);
+  var btn=h('button',{type:'button',class:'small cadbtn',text:'\ud83d\udcc5 Caducidad',onclick:function(){row.hidden=!row.hidden;}});
+  var w=h('div',{class:'cadw'},[h('div',{class:'cadtop'},[btn,info]),row]);paint();return w;
+}
+
 function buildItem(it){
   var box=h('div',{class:'item'+(it.rojo?' rojo':'')+(it.gc==='calor'?' calor':''),id:'it-'+it.id,'data-st':'pend'});
   if(it.tag)box.appendChild(h('div',{class:'tag',text:it.tag}));
   if(!(it.g&&it.g===it.t))box.appendChild(h('div',{class:'lbl',text:it.lblApp||it.t}));
   if(it.nota)box.appendChild(h('p',{class:'cap',text:it.nota,style:'margin:-4px 0 8px'}));
+  if(cadOk(it))box.appendChild(cadEl(it,box));
   if(it.fig)box.appendChild(figEl(it.fig));
   if(it.tipo==='foto'){
     box.setAttribute('data-st','foto');
