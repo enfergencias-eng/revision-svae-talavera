@@ -81,6 +81,8 @@ main{max-width:680px;margin:0 auto;padding:0 14px 40px}
 .sec[data-t="limpieza"]>summary .kick{color:#0c2447}
 .sec.rojo[data-t="limpieza"]>summary .kick{color:#fff}
 @media (prefers-reduced-motion:reduce){.sec[data-t="limpieza"]>summary,.sec[data-t="limpieza"]>summary .ttlw,.chip.lchip{animation:none}}
+.bcad{background:#ff5a4f;border-color:#ff5a4f;color:#fff}
+.cadh{margin:14px 0 6px;font:800 1rem/1.2 var(--tit);color:#c4160c}
 .cadtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
 .cadbtn{background:#fff;border:2px solid #0b2a5c;color:#0b2a5c;font-weight:700}
 .cadinfo{font-weight:800;font-size:.95rem;color:#0c2447}
@@ -227,7 +229,7 @@ noscript{display:block;padding:16px}
 </head>
 <body>
 <header>
-  <div class="btop"><button type="button" class="bnicho" id="bnicho" aria-haspopup="dialog">🔍 Buscar nicho</button><button type="button" class="bnicho" id="barticulo" aria-haspopup="dialog">🔎 Buscar artículo</button></div>
+  <div class="btop"><button type="button" class="bnicho" id="bnicho" aria-haspopup="dialog">🔍 Buscar nicho</button><button type="button" class="bnicho" id="barticulo" aria-haspopup="dialog">🔎 Buscar artículo</button><button type="button" class="bnicho bcad" id="bcad" aria-haspopup="dialog">⏰ Próximas caducidades</button></div>
   <div class="logorow">
     <svg class="ecg vf" viewBox="0 0 200 88" preserveAspectRatio="none" role="img" aria-label="Fibrilación ventricular"><path d="M0 44 C5.4 44.0 5.4 22.5 10.7 22.5 C16.3 22.5 16.3 64.2 21.8 64.2 C26.5 64.2 26.5 33.9 31.2 33.9 C34.9 33.9 34.9 78.8 38.6 78.8 C44.5 78.8 44.5 35.5 50.5 35.5 C54.2 35.5 54.2 50.8 58.0 50.8 C63.3 50.8 63.3 24.5 68.7 24.5 C74.8 24.5 74.8 63.1 80.8 63.1 C85.4 63.1 85.4 12.3 90.0 12.3 C96.4 12.3 96.4 54.9 102.7 54.9 C106.5 54.9 106.5 24.7 110.3 24.7 C115.3 24.7 115.3 71.5 120.4 71.5 C124.7 71.5 124.7 22.2 129.0 22.2 C134.1 22.2 134.1 56.6 139.2 56.6 C143.8 56.6 143.8 38.5 148.4 38.5 C154.9 38.5 154.9 50.1 161.4 50.1 C165.2 50.1 165.2 24.4 168.9 24.4 C174.2 24.4 174.2 54.4 179.5 54.4 C185.6 54.4 185.6 31.5 191.6 31.5 C195.8 31.5 195.8 49.7 200.0 49.7"/></svg>
     <img class="logo" id="logo" alt="Logotipo SVAE Talavera" width="160" height="160">
@@ -5166,6 +5168,58 @@ function abrirBuscarArticulo(){
   inp.focus();
 }
 (function(){var b=document.getElementById('barticulo');if(b)b.addEventListener('click',abrirBuscarArticulo);})();
+/* ---------- próximas caducidades (este mes y el siguiente) ---------- */
+function cadIndice(){
+  var r={};
+  CFG.nichos.forEach(function(nn){(nn.extra||[]).forEach(function(x){r['n'+nn.n+'-'+x.id]={t:x.t,n:nn.n,g:x.g||''};});});
+  return r;
+}
+function abrirProximas(){
+  var old=$('bn-ov');if(old)old.remove();
+  var idx=cadIndice(),d=new Date(),m0=d.getMonth(),y0=d.getFullYear();
+  var grupos=[{k:'cad',t:'Ya caducado',l:[]},{k:0,t:'Caduca este mes ('+CMESES[m0]+' '+y0+')',l:[]},{k:1,t:'Caduca el mes que viene ('+CMESES[(m0+1)%12]+' '+(m0===11?y0+1:y0)+')',l:[]}];
+  Object.keys(CAD).forEach(function(id){
+    var v=CAD[id],a=idx[id];if(!v||!a)return;var n=cadNivel(v);
+    if(n.m<0)grupos[0].l.push({id:id,a:a,v:v});else if(n.m===0)grupos[1].l.push({id:id,a:a,v:v});else if(n.m===1)grupos[2].l.push({id:id,a:a,v:v});
+  });
+  var zona=h('div',{id:'bn-zona'});
+  var cuerpo=h('div',{class:'cadlist'});
+  var total=0;
+  grupos.forEach(function(g){
+    if(!g.l.length)return;total+=g.l.length;
+    g.l.sort(function(p,q){return p.v<q.v?-1:p.v>q.v?1:p.a.n-q.a.n;});
+    cuerpo.appendChild(h('h3',{class:'cadh',text:g.t+' · '+g.l.length}));
+    var ul=h('ul',{class:'sug cadsug'});
+    g.l.forEach(function(e){
+      var nn=nichoInfo(e.a.n),p=e.v.split('-');
+      ul.appendChild(h('li',{},[h('button',{type:'button',class:'cadit',onclick:function(){
+        zona.textContent='';
+        zona.appendChild(h('p',{class:'artres',text:e.a.t+' → '+(nn.titulo||nn.nombre)+(nn.sub?' '+nn.sub:'')}));
+        if(nn.oficial)zona.appendChild(h('p',{class:'oficial',text:'Nombre oficial: '+nn.oficial+' (GUETS)'}));
+        figNicho(nn).forEach(function(f){if(!f.foto)f.titulo='Dónde está (el recuadro rojo parpadea)';zona.appendChild(figEl(f));});
+        zona.scrollIntoView({block:'start',behavior:'smooth'});
+      }},[document.createTextNode(e.a.t),h('small',{text:(nn.titulo||nn.nombre)+(nn.sub?' '+nn.sub:'')+' · caduca '+CMESES[+p[1]-1]+' '+p[0]})])]));
+    });
+    cuerpo.appendChild(ul);
+  });
+  if(!total)cuerpo.appendChild(h('p',{class:'hint',text:'No hay nada apuntado que caduque este mes ni el que viene.'}));
+  var cerrar=function(){ov.remove();document.removeEventListener('keydown',esc);var b=$('bcad');if(b)b.focus();};
+  var esc=function(e){if(e.key==='Escape')cerrar();};
+  var ov=h('div',{id:'bn-ov',role:'dialog','aria-modal':'true','aria-label':'Próximas caducidades'},[
+    h('div',{class:'bnbox'},[
+      h('div',{class:'bnhead'},[h('h2',{text:'Próximas caducidades'}),h('button',{type:'button',class:'small',text:'Cerrar ✕',onclick:function(){cerrar();}})]),
+      cuerpo,zona,
+      h('p',{class:'hint',text:CADURL?(CADSYNC?'Datos compartidos de todos los móviles.':'Sin conexión: se muestran los datos guardados en este móvil.'):'Datos apuntados en este móvil.'}),
+      h('p',{class:'hint',text:'Toca un artículo para ver en qué nicho está.'})
+    ])
+  ]);
+  ov.addEventListener('click',function(e){if(e.target===ov)cerrar();});
+  document.addEventListener('keydown',esc);
+  document.body.appendChild(ov);
+  if(CADURL)cadPull(function(ch){if(ch&&$('bn-ov')===ov){ov.remove();document.removeEventListener('keydown',esc);abrirProximas();}});
+}
+(function(){var b=document.getElementById('bcad');if(b)b.addEventListener('click',abrirProximas);})();
+if(CADURL){setTimeout(function(){cadPush();cadPull(function(ch){if(ch)renderKeep();});},300);}
 function render(){
   recompute();
   var app=$('app');app.textContent='';
@@ -5362,6 +5416,34 @@ function buildWheels(its){
 /* ---------- caducidad por artículo (se guarda en este móvil) ---------- */
 var CADK='svae-cad-v1',CAD={};try{CAD=JSON.parse(localStorage.getItem(CADK)||'{}')||{};}catch(e){CAD={};}
 function cadSave(){try{localStorage.setItem(CADK,JSON.stringify(CAD));}catch(e){}}
+/* almacén común (hoja de Google): todos los móviles ven y apuntan lo mismo, sin cuentas */
+var CADURL=(CFG.cadUrl||''),CADSYNC=false,CADQK='svae-cad-q',CADQ=[];try{CADQ=JSON.parse(localStorage.getItem(CADQK)||'[]')||[];}catch(e){CADQ=[];}
+function cadQSave(){try{localStorage.setItem(CADQK,JSON.stringify(CADQ));}catch(e){}}
+function cadAplica(data){
+  var ch=false,pend={};CADQ.forEach(function(q){pend[q.id]=1;});
+  Object.keys(data||{}).forEach(function(id){if(pend[id])return;var v=String(data[id]||'');if(/^\d{4}-\d{2}$/.test(v)&&CAD[id]!==v){CAD[id]=v;ch=true;}});
+  Object.keys(CAD).forEach(function(id){if(!pend[id]&&!(data||{}).hasOwnProperty(id)){delete CAD[id];ch=true;}});
+  if(ch)cadSave();return ch;
+}
+function cadPull(cb){
+  if(!CADURL){if(cb)cb(false);return;}
+  fetch(CADURL+(CADURL.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+    if(!j||!j.ok)throw 0;CADSYNC=true;var ch=cadAplica(j.data);if(cb)cb(ch);
+  }).catch(function(){if(cb)cb(false);});
+}
+function cadPush(){
+  if(!CADURL||!CADQ.length)return;
+  var lote=CADQ.slice();
+  fetch(CADURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({items:lote})}).then(function(r){return r.json();}).then(function(j){
+    if(!j||!j.ok)throw 0;
+    CADQ=CADQ.filter(function(q){return lote.indexOf(q)<0&&!lote.some(function(l){return l.id===q.id&&l.ts===q.ts;});});cadQSave();
+    CADSYNC=true;cadAplica(j.data);
+  }).catch(function(){});
+}
+function cadCambio(id,v,it){
+  CADQ=CADQ.filter(function(q){return q.id!==id;});
+  CADQ.push({id:id,v:v||'',t:(it&&it.t)||'',n:id.split('-')[0].slice(1),ts:Date.now()});cadQSave();cadPush();
+}
 var CMESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 function cadOk(it){return /^n\d/.test(it.id)&&typeof it.nota==='string'&&it.nota.indexOf('\u23f1')===0;}
 function cadNivel(v){var p=v.split('-'),d=new Date(),m=(+p[0])*12+(+p[1]-1)-(d.getFullYear()*12+d.getMonth());return {m:m,c:m<=1?'r':m<=6?'n':m<=12?'a':'v'};}
@@ -5378,9 +5460,9 @@ function cadEl(it,box){
     var p=v.split('-'),n=cadNivel(v);ys.value=p[0];ms.value=p[1];box.classList.add('cad-'+n.c);
     info.textContent='Caduca: '+CMESES[+p[1]-1]+' '+p[0]+' · '+(n.m<0?'¡CADUCADO!':n.m===0?'este mes':n.m===1?'el mes que viene':'faltan '+n.m+' meses');
   }
-  function ch(){if(ms.value&&ys.value){CAD[it.id]=ys.value+'-'+ms.value;cadSave();row.hidden=true;}paint();}
+  function ch(){if(ms.value&&ys.value){CAD[it.id]=ys.value+'-'+ms.value;cadSave();cadCambio(it.id,CAD[it.id],it);row.hidden=true;}paint();}
   ms.addEventListener('change',ch);ys.addEventListener('change',ch);
-  var row=h('div',{class:'cadrow',hidden:true},[ms,ys,h('button',{type:'button',class:'small',text:'Quitar',onclick:function(){delete CAD[it.id];cadSave();ms.value='';ys.value='';paint();}})]);
+  var row=h('div',{class:'cadrow',hidden:true},[ms,ys,h('button',{type:'button',class:'small',text:'Quitar',onclick:function(){delete CAD[it.id];cadSave();cadCambio(it.id,'',it);ms.value='';ys.value='';paint();}})]);
   var btn=h('button',{type:'button',class:'small cadbtn',text:'\ud83d\udcc5 Caducidad',onclick:function(){row.hidden=!row.hidden;}});
   var w=h('div',{class:'cadw'},[h('div',{class:'cadtop'},[btn,info]),row]);paint();return w;
 }
