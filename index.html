@@ -87,13 +87,11 @@ main{max-width:680px;margin:0 auto;padding:0 14px 40px}
 .cadrow{display:flex;gap:8px;margin:0 0 10px;align-items:center}.cadrow[hidden]{display:none}
 .cadrow select{flex:1;min-width:0;font-size:1.05rem;padding:11px 8px;border-radius:10px;border:2px solid #0b2a5c;background:#fff;color:#0c2447}
 .item.cad-r{animation:cadr 1s ease-in-out infinite}
-.item.cad-n{animation:cadn 1.3s ease-in-out infinite}
-.item.cad-a{animation:cada 1.7s ease-in-out infinite}
+.item.cad-n{background:#ffc070!important}
+.item.cad-a{background:#ffe866!important}
 .item.cad-v{background:#c6f1cc!important}
 @keyframes cadr{0%,50%{background:#ff4d42}51%,100%{background:#ffd9d6}}
-@keyframes cadn{0%,50%{background:#ff9f1a}51%,100%{background:#ffe6c4}}
-@keyframes cada{0%,50%{background:#ffe033}51%,100%{background:#fff8cf}}
-@media (prefers-reduced-motion:reduce){.item.cad-r,.item.cad-n,.item.cad-a{animation:none}.item.cad-r{background:#ff9a93!important}.item.cad-n{background:#ffc874!important}.item.cad-a{background:#ffec80!important}}
+@media (prefers-reduced-motion:reduce){.item.cad-r{animation:none;background:#ff9a93!important}}
 .sec>summary::-webkit-details-marker{display:none}
 .sec>summary .ttlw{display:block;min-width:0}
 .sec>summary .kick{display:block;font:700 .74rem/1.2 var(--tit);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:.95}
