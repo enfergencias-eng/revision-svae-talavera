@@ -5226,7 +5226,9 @@ function abrirProximas(){
   if(CADURL)cadPull(function(ch){if(ch&&$('bn-ov')===ov){ov.remove();document.removeEventListener('keydown',esc);abrirProximas();}});
 }
 (function(){var b=document.getElementById('bcad');if(b)b.addEventListener('click',abrirProximas);})();
-if(CADURL){setTimeout(function(){cadPush();cadPull(function(ch){if(ch)renderKeep();});},300);}
+setTimeout(function(){if(CADURL){cadPush();cadPull(function(ch){if(ch)renderKeep();});}},300);
+/* al volver a la app (otro equipo pudo apuntar algo), se refresca */
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&CADURL){cadPush();cadPull(function(ch){if(ch&&!$('bn-ov'))renderKeep();});}});
 function render(){
   recompute();
   var app=$('app');app.textContent='';
