@@ -35,7 +35,7 @@ header{position:relative;overflow:hidden;display:flex;flex-direction:column;alig
 header h1{position:relative;margin:16px 0 0;font:700 clamp(1.7rem,8.2vw,2.5rem)/1.05 var(--tit);text-transform:uppercase;letter-spacing:.07em;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.35)}
 header p{position:relative;margin:8px 0 0;color:var(--gold);font:700 .95rem/1.2 var(--tit);letter-spacing:.06em;text-transform:uppercase}
 main{max-width:680px;margin:0 auto;padding:0 14px 40px}
-.btop{position:relative;z-index:5;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;width:100%;max-width:560px;margin:-6px 0 12px}
+.btop{position:relative;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;max-width:560px;margin:-6px 0 12px}
 .bnicho{display:flex;justify-content:center;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border:2px solid var(--gold);border-radius:12px;background:var(--gold);color:#0c2447;font:700 .9rem/1.1 var(--tit);box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer}
 .bnicho:active{transform:translateY(1px)}
 #bn-ov{position:fixed;inset:0;z-index:50;background:rgba(4,17,43,.72);display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 10px 14px;overflow-y:auto}
@@ -85,7 +85,9 @@ main{max-width:680px;margin:0 auto;padding:0 14px 40px}
 .cadh{margin:14px 0 6px;font:800 1rem/1.2 var(--tit);color:#c4160c}
 .cadtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
 .cadbtn{background:#fff;border:2px solid #0b2a5c;color:#0b2a5c;font-weight:700}
-.cadinfo{font-weight:800;font-size:.95rem;color:#0c2447}
+.cadinfo{display:block;font-weight:800;font-size:.95rem;color:#0c2447;margin:0 0 8px}.cadinfo:empty{display:none}
+.cadret{background:#fff;border:2px solid #c4160c;color:#c4160c;font-weight:800}.cadret.sure{background:#c4160c;color:#fff}
+.cadli{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.cadli .cadret{align-self:flex-start}
 .cadrow{display:flex;gap:8px;margin:0 0 10px;align-items:center}.cadrow[hidden]{display:none}
 .cadrow select{flex:1;min-width:0;font-size:1.05rem;padding:11px 8px;border-radius:10px;border:2px solid #0b2a5c;background:#fff;color:#0c2447}
 .item.cad-r{animation:cadr 1s ease-in-out infinite}
@@ -4668,7 +4670,8 @@ noscript{display:block;padding:16px}
    "tag": "LIMPIEZA MENSUAL",
    "nota": "Realizada por todos los componentes del equipo. Hoy no hay nicho: la limpieza profunda lo sustituye"
   }
- ]
+ ],
+ "cadUrl": "https://script.google.com/macros/s/AKfycbwvHn-Xiq8t9TEELhsx5AnHGxcfQxcTjCz127R_nGFagDqgCqWpbFEMmqQ_bHWqzRx2/exec"
 }
 </script>
 
@@ -5192,7 +5195,11 @@ function abrirProximas(){
     var ul=h('ul',{class:'sug cadsug'});
     g.l.forEach(function(e){
       var nn=nichoInfo(e.a.n),p=e.v.split('-');
-      ul.appendChild(h('li',{},[h('button',{type:'button',class:'cadit',onclick:function(){
+      var rb=h('button',{type:'button',class:'small cadret',text:'🗑 Retirado',onclick:function(){
+        if(!rb.classList.contains('sure')){rb.classList.add('sure');rb.textContent='¿Seguro? Toca otra vez';return;}
+        delete CAD[e.id];cadSave();cadCambio(e.id,'',{t:e.a.t});ov.remove();document.removeEventListener('keydown',esc);abrirProximas();
+        var b2=$('it-'+e.id);if(b2)renderKeep();}});
+      ul.appendChild(h('li',{class:'cadli'},[rb,h('button',{type:'button',class:'cadit',onclick:function(){
         zona.textContent='';
         zona.appendChild(h('p',{class:'artres',text:e.a.t+' → '+(nn.titulo||nn.nombre)+(nn.sub?' '+nn.sub:'')}));
         if(nn.oficial)zona.appendChild(h('p',{class:'oficial',text:'Nombre oficial: '+nn.oficial+' (GUETS)'}));
@@ -5455,7 +5462,7 @@ function cadEl(it,box){
   var y0=new Date().getFullYear();ys.appendChild(h('option',{value:'',text:'Año'}));
   for(var y=y0-1;y<=y0+8;y++)ys.appendChild(h('option',{value:String(y),text:String(y)}));
   function paint(){
-    var v=CAD[it.id];box.classList.remove('cad-r','cad-n','cad-a','cad-v');
+    var v=CAD[it.id];box.classList.remove('cad-r','cad-n','cad-a','cad-v');ret.hidden=!v;ret.textContent='🗑 Retirado';ret.classList.remove('sure');
     if(!v){info.textContent='';return;}
     var p=v.split('-'),n=cadNivel(v);ys.value=p[0];ms.value=p[1];box.classList.add('cad-'+n.c);
     info.textContent='Caduca: '+CMESES[+p[1]-1]+' '+p[0]+' · '+(n.m<0?'¡CADUCADO!':n.m===0?'este mes':n.m===1?'el mes que viene':'faltan '+n.m+' meses');
@@ -5464,7 +5471,10 @@ function cadEl(it,box){
   ms.addEventListener('change',ch);ys.addEventListener('change',ch);
   var row=h('div',{class:'cadrow',hidden:true},[ms,ys,h('button',{type:'button',class:'small',text:'Quitar',onclick:function(){delete CAD[it.id];cadSave();cadCambio(it.id,'',it);ms.value='';ys.value='';paint();}})]);
   var btn=h('button',{type:'button',class:'small cadbtn',text:'\ud83d\udcc5 Caducidad',onclick:function(){row.hidden=!row.hidden;}});
-  var w=h('div',{class:'cadw'},[h('div',{class:'cadtop'},[btn,info]),row]);paint();return w;
+  var ret=h('button',{type:'button',class:'small cadret',hidden:true,text:'🗑 Retirado',onclick:function(){
+    if(!ret.classList.contains('sure')){ret.classList.add('sure');ret.textContent='¿Retirado? Toca otra vez para quitar la fecha';return;}
+    delete CAD[it.id];cadSave();cadCambio(it.id,'',it);ms.value='';ys.value='';paint();}});
+  var w=h('div',{class:'cadw'},[h('div',{class:'cadtop'},[btn,ret]),info,row]);paint();return w;
 }
 
 function buildItem(it){
