@@ -90,6 +90,9 @@ main{max-width:680px;margin:0 auto;padding:0 14px 40px}
 .item.cad-r,.item.cad-n,.item.cad-a,.item.cad-v,.cadsub.cad-r,.cadsub.cad-n,.cadsub.cad-a,.cadsub.cad-v{color:#0c2447}
 .item[class*=cad-] .lbl,.item[class*=cad-] .cap,.item[class*=cad-] .cadch,.cadsub[class*=cad-] .cadsubt,.cadsub[class*=cad-] .cadinfo,.item[class*=cad-]>.cadw .cadinfo{color:#0c2447!important}
 .cadsub.cad-r{animation:cadr 1s ease-in-out infinite}.cadsub.cad-n{background:#ffc070!important}.cadsub.cad-a{background:#ffe866!important}.cadsub.cad-v{background:#c6f1cc!important}
+.cadpunto{margin:0 0 8px;font-weight:700;font-size:.9rem;color:#c4160c}
+@media (prefers-color-scheme:dark){.cadpunto{color:#ff8a80}}
+.item[class*=cad-] .cadpunto,.cadsub[class*=cad-] .cadpunto{color:#7a0b06!important}
 .cadtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
 .cadbtn{background:#fff;border:2px solid #0b2a5c;color:#0b2a5c;font-weight:700}
 .cadinfo{display:block;font-weight:800;font-size:.95rem;color:#0c2447;margin:0 0 8px}.cadinfo:empty{display:none}
@@ -5720,6 +5723,7 @@ function cadCambio(id,v,it){
   CADQ.push({id:id,v:v||'',t:(it&&it.t)||'',n:id.split('-')[0].slice(1),ts:Date.now()});cadQSave();cadPush();
 }
 var CMESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function cadUds(t){t=String(t||'').replace(/\s*\((kit|dentro de)[^)]*\)\s*$/,'');var m=t.match(/·\s*(\d+)\s*ud\.?/)||t.match(/\((\d+)\)\s*$/)||t.match(/\s(\d+)\s*$/);return m?+m[1]:0;}
 function cadOk(it){return /^n\d/.test(it.id)&&typeof it.nota==='string'&&it.nota.indexOf('\u23f1')===0;}
 function cadNivel(v){var p=v.split('-'),d=new Date(),m=(+p[0])*12+(+p[1]-1)-(d.getFullYear()*12+d.getMonth());return {m:m,c:m<=1?'r':m<=6?'n':m<=12?'a':'v'};}
 function cadEl(it,box,despues){
@@ -5743,7 +5747,9 @@ function cadEl(it,box,despues){
   var ret=h('button',{type:'button',class:'small cadret',hidden:true,text:'🗑 Retirado',onclick:function(){
     if(!ret.classList.contains('sure')){ret.classList.add('sure');ret.textContent='¿Retirado? Toca otra vez para quitar la fecha';return;}
     delete CAD[it.id];cadSave();cadCambio(it.id,'',it);ms.value='';ys.value='';paint();}});
-  var w=h('div',{class:'cadw'},[h('div',{class:'cadtop'},[btn,ret]),info,row]);paint();return w;
+  var nud=cadUds(it.t);
+  var pr=nud>3?h('p',{class:'cadpunto',text:'🔴 Hay '+nud+' unidades: apunta la caducidad de la que caduca antes y márcala con un punto rojo.'}):null;
+  var w=h('div',{class:'cadw'},[pr,h('div',{class:'cadtop'},[btn,ret]),info,row]);paint();return w;
 }
 
 function buildItem(it){
