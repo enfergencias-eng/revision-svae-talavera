@@ -4943,7 +4943,10 @@ noscript{display:block;padding:16px}
    "nota": "Realizada por todos los componentes del equipo. Hoy no hay nicho: la limpieza profunda lo sustituye"
   }
  ],
- "cadUrl": "https://script.google.com/macros/s/AKfycbwvHn-Xiq8t9TEELhsx5AnHGxcfQxcTjCz127R_nGFagDqgCqWpbFEMmqQ_bHWqzRx2/exec"
+ "cadUrl": "https://script.google.com/macros/s/AKfycbwvHn-Xiq8t9TEELhsx5AnHGxcfQxcTjCz127R_nGFagDqgCqWpbFEMmqQ_bHWqzRx2/exec",
+ "extraDias": {
+  "2026-12-29": 10
+ }
 }
 </script>
 
@@ -4996,7 +4999,10 @@ function dayInfo(iso){
   /* cada lunes (limpieza exterior del vehículo, sin nicho) también aplaza la rotación un día */
   var mon=0;for(var k=0;k<days;k++){if(new Date(t0+k*864e5).getUTCDay()===1)mon++;}
   var ls=(dow===6&&d+7>dim);
-  return {y:y,mo:mo,d:d,days:days,nd:days-cnt-mon,dow:dow,lastSat:ls,lunes:(dow===1),sinNicho:(ls||dow===1)};
+  /* días extra (CFG.extraDias: {'AAAA-MM-DD': nicho}): ese día se revisa el nicho indicado y la rotación no avanza */
+  var ex=CFG.extraDias||{},exn=0;Object.keys(ex).forEach(function(k){var q=k.split('-'),tk=Date.UTC(+q[0],+q[1]-1,+q[2]);if(tk>=t0&&tk<t)exn++;});
+  var iso=y+'-'+(mo<10?'0':'')+mo+'-'+(d<10?'0':'')+d;
+  return {forzado:(ex[iso]&&!(ls||dow===1))?ex[iso]:0,y:y,mo:mo,d:d,days:days,nd:days-cnt-mon-exn,dow:dow,lastSat:ls,lunes:(dow===1),sinNicho:(ls||dow===1)};
 }
 function fmtLong(di){return DIAS[di.dow]+' '+di.d+' de '+MESES[di.mo-1]+' de '+di.y;}
 function nichoEt(n){var q=nichoInfo(n);return q.et?q.et:(q.conj?'el '+q.nombre.toLowerCase():'el nicho '+n);}
@@ -5174,7 +5180,7 @@ function figNicho0(nn){
 function computeSections(){
   var di=dayInfo(S.fecha)||dayInfo(today());
   var ord=CFG.orden;
-  var auto=ord[mod(di.nd,ord.length)];
+  var auto=di.forzado||ord[mod(di.nd,ord.length)];
   var sel=parseInt(S.nicho,10);
   var n=(ord.indexOf(sel)!==-1)?sel:auto;
   CTX=di.sinNicho?{di:di,auto:auto,nicho:null,over:false,sinNicho:true}:{di:di,auto:auto,nicho:n,over:(n!==auto)};
