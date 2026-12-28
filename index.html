@@ -83,6 +83,13 @@ main{max-width:680px;margin:0 auto;padding:0 14px 40px}
 @media (prefers-reduced-motion:reduce){.sec[data-t="limpieza"]>summary,.sec[data-t="limpieza"]>summary .ttlw,.chip.lchip{animation:none}}
 .bcad{background:#ff5a4f;border-color:#ff5a4f;color:#fff}
 .cadh{margin:14px 0 6px;font:800 1rem/1.2 var(--tit);color:#c4160c}
+.cadcomps{margin:0 0 10px}.cadch{font-weight:800;margin:4px 0 6px;font-size:.95rem}
+.cadsub{border:1.5px solid rgba(127,140,160,.45);border-radius:12px;padding:10px 10px 2px;margin:0 0 8px;background:rgba(127,140,160,.10)}
+.cadsubt{font-weight:700;margin:0 0 8px}
+.cadinfo{color:inherit!important}
+.item.cad-r,.item.cad-n,.item.cad-a,.item.cad-v,.cadsub.cad-r,.cadsub.cad-n,.cadsub.cad-a,.cadsub.cad-v{color:#0c2447}
+.item[class*=cad-] .lbl,.item[class*=cad-] .cap,.item[class*=cad-] .cadch,.cadsub[class*=cad-] .cadsubt,.cadsub[class*=cad-] .cadinfo,.item[class*=cad-]>.cadw .cadinfo{color:#0c2447!important}
+.cadsub.cad-r{animation:cadr 1s ease-in-out infinite}.cadsub.cad-n{background:#ffc070!important}.cadsub.cad-a{background:#ffe866!important}.cadsub.cad-v{background:#c6f1cc!important}
 .cadtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
 .cadbtn{background:#fff;border:2px solid #0b2a5c;color:#0b2a5c;font-weight:700}
 .cadinfo{display:block;font-weight:800;font-size:.95rem;color:#0c2447;margin:0 0 8px}.cadinfo:empty{display:none}
@@ -2738,7 +2745,17 @@ noscript{display:block;padding:16px}
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
-     "nota": "⏱ Comprueba el número de unidades y la caducidad. SNG Salem/Levin nº 10, 12, 14 y 18: 2 de cada · nº 16: 3."
+     "nota": "⏱ Comprueba el número de unidades y la caducidad de cada artículo del kit.",
+     "comps": [
+      {
+       "id": "sng-salem-levin-n-10-12",
+       "t": "SNG Salem/Levin nº 10, 12, 14 y 18: 2 de cada"
+      },
+      {
+       "id": "n-16-3",
+       "t": "Nº 16: 3"
+      }
+     ]
     },
     {
      "id": "fauch",
@@ -2827,7 +2844,17 @@ noscript{display:block;padding:16px}
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
-     "nota": "⏱ Comprueba el número de unidades y la caducidad. Nº 8, 10, 12, 14 y 16 CH: 1 de cada · nº 18 y 20 CH: 2 de cada."
+     "nota": "⏱ Comprueba el número de unidades y la caducidad de cada artículo del kit.",
+     "comps": [
+      {
+       "id": "n-8-10-12-14-y-16-ch-1-d",
+       "t": "Nº 8, 10, 12, 14 y 16 CH: 1 de cada"
+      },
+      {
+       "id": "n-18-y-20-ch-2-de-cada",
+       "t": "Nº 18 y 20 CH: 2 de cada"
+      }
+     ]
     },
     {
      "id": "luba",
@@ -2898,7 +2925,21 @@ noscript{display:block;padding:16px}
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
-     "nota": "⏱ Comprueba el número de unidades y la caducidad. Apósito 20×45 cm 2 · manta 91×76 cm 1 · face (facial) 30×40 cm 1."
+     "nota": "⏱ Comprueba el número de unidades y la caducidad de cada artículo del kit.",
+     "comps": [
+      {
+       "id": "aposito-20-45-cm-2",
+       "t": "Apósito 20×45 cm 2"
+      },
+      {
+       "id": "manta-91-76-cm-1",
+       "t": "Manta 91×76 cm 1"
+      },
+      {
+       "id": "face-facial-30-40-cm-1",
+       "t": "Face (facial) 30×40 cm 1"
+      }
+     ]
     },
     {
      "id": "hemo",
@@ -2910,7 +2951,21 @@ noscript{display:block;padding:16px}
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
-     "nota": "⏱ Comprueba el número de unidades y la caducidad. Hemostáticos granulados 15 g 2 · vendaje hemostático 1 · aplicador de hemostático para granulado 1."
+     "nota": "⏱ Comprueba el número de unidades y la caducidad de cada artículo del kit.",
+     "comps": [
+      {
+       "id": "hemostaticos-granulados",
+       "t": "Hemostáticos granulados 15 g 2"
+      },
+      {
+       "id": "vendaje-hemostatico-1",
+       "t": "Vendaje hemostático 1"
+      },
+      {
+       "id": "aplicador-de-hemostatico",
+       "t": "Aplicador de hemostático para granulado 1"
+      }
+     ]
     },
     {
      "id": "neumo",
@@ -2922,7 +2977,41 @@ noscript{display:block;padding:16px}
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
-     "nota": "⏱ Comprueba el número de unidades y la caducidad. Válvula de Heimlich con conector Luer Lock 1 · parche torácico con válvula unidireccional 1 · aguja de descompresión torácica 14G 2 · apósito 9×15 cm 1 · Steri-Strip 6×75 mm 1 · jeringa de 20 ml 1 · suero fisiológico 0,9 % 10 ml 1 · llave de tres pasos sin alargadera 1."
+     "nota": "⏱ Comprueba el número de unidades y la caducidad de cada artículo del kit.",
+     "comps": [
+      {
+       "id": "valvula-de-heimlich-con",
+       "t": "Válvula de Heimlich con conector Luer Lock 1"
+      },
+      {
+       "id": "parche-toracico-con-valv",
+       "t": "Parche torácico con válvula unidireccional 1"
+      },
+      {
+       "id": "aguja-de-descompresion-t",
+       "t": "Aguja de descompresión torácica 14G 2"
+      },
+      {
+       "id": "aposito-9-15-cm-1",
+       "t": "Apósito 9×15 cm 1"
+      },
+      {
+       "id": "steri-strip-6-75-mm-1",
+       "t": "Steri-Strip 6×75 mm 1"
+      },
+      {
+       "id": "jeringa-de-20-ml-1",
+       "t": "Jeringa de 20 ml 1"
+      },
+      {
+       "id": "suero-fisiologico-0-9-10",
+       "t": "Suero fisiológico 0,9 % 10 ml 1"
+      },
+      {
+       "id": "llave-de-tres-pasos-sin",
+       "t": "Llave de tres pasos sin alargadera 1"
+      }
+     ]
     },
     {
      "id": "torn",
@@ -3398,7 +3487,41 @@ noscript{display:block;padding:16px}
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
-     "nota": "⏱ Comprueba el número de unidades y la caducidad. Aguja 15 mm (azul) 1 · aguja 25 mm (rosa) 1 · aguja 45 mm (amarilla) 1 · clorhexidina 10 ml 1 · jeringa 10 ml 1 · paquete de gasas estériles 1 · pistola N.I.O. adulto 1 · jeringa precargada SSF 0,9 % de 5 ml 1."
+     "nota": "⏱ Comprueba el número de unidades y la caducidad de cada artículo del kit.",
+     "comps": [
+      {
+       "id": "aguja-15-mm-azul-1",
+       "t": "Aguja 15 mm (azul) 1"
+      },
+      {
+       "id": "aguja-25-mm-rosa-1",
+       "t": "Aguja 25 mm (rosa) 1"
+      },
+      {
+       "id": "aguja-45-mm-amarilla-1",
+       "t": "Aguja 45 mm (amarilla) 1"
+      },
+      {
+       "id": "clorhexidina-10-ml-1",
+       "t": "Clorhexidina 10 ml 1"
+      },
+      {
+       "id": "jeringa-10-ml-1",
+       "t": "Jeringa 10 ml 1"
+      },
+      {
+       "id": "paquete-de-gasas-esteril",
+       "t": "Paquete de gasas estériles 1"
+      },
+      {
+       "id": "pistola-n-i-o-adulto-1",
+       "t": "Pistola N.I.O. adulto 1"
+      },
+      {
+       "id": "jeringa-precargada-ssf-0",
+       "t": "Jeringa precargada SSF 0,9 % de 5 ml 1"
+      }
+     ]
     },
     {
      "id": "caja",
@@ -3422,7 +3545,69 @@ noscript{display:block;padding:16px}
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
-     "nota": "⏱ Comprueba el número de unidades y la caducidad. Grapadora de piel desechable 1 · extractor de grapas 1 · bisturí desechable con mango nº 15 (2) y nº 20 (2) · hojas de bisturí nº 15 (2) y nº 20 (2) · tiras de aproximación anchas 3 y estrechas 5 · seda aguja circular: nº 0 (1), nº 1 (1), 2/0 (2), 3/0 (2), 4/0 (2) · seda aguja recta: nº 0 (2), nº 1 (4), 2/0 (2), 3/0 (2) · hilo poliglicólico monofilar aguja cilíndrica recta 1 · adhesivo tisular biológico 1 · mepivacaína 1 % sin adrenalina ampolla 10 ml 1 · paño estéril 1 · paño estéril fenestrado 3 · guantes estériles S-M-L (1-1-1) · jeringa 10 ml 1 · aguja subcutánea 1."
+     "nota": "⏱ Comprueba el número de unidades y la caducidad de cada artículo del kit.",
+     "comps": [
+      {
+       "id": "grapadora-de-piel-desech",
+       "t": "Grapadora de piel desechable 1"
+      },
+      {
+       "id": "extractor-de-grapas-1",
+       "t": "Extractor de grapas 1"
+      },
+      {
+       "id": "bisturi-desechable-con-m",
+       "t": "Bisturí desechable con mango nº 15 (2) y nº 20 (2)"
+      },
+      {
+       "id": "hojas-de-bisturi-n-15-2",
+       "t": "Hojas de bisturí nº 15 (2) y nº 20 (2)"
+      },
+      {
+       "id": "tiras-de-aproximacion-an",
+       "t": "Tiras de aproximación anchas 3 y estrechas 5"
+      },
+      {
+       "id": "seda-aguja-circular-n-0",
+       "t": "Seda aguja circular: nº 0 (1), nº 1 (1), 2/0 (2), 3/0 (2), 4/0 (2)"
+      },
+      {
+       "id": "seda-aguja-recta-n-0-2-n",
+       "t": "Seda aguja recta: nº 0 (2), nº 1 (4), 2/0 (2), 3/0 (2)"
+      },
+      {
+       "id": "hilo-poliglicolico-monof",
+       "t": "Hilo poliglicólico monofilar aguja cilíndrica recta 1"
+      },
+      {
+       "id": "adhesivo-tisular-biologi",
+       "t": "Adhesivo tisular biológico 1"
+      },
+      {
+       "id": "mepivacaina-1-sin-adrena",
+       "t": "Mepivacaína 1 % sin adrenalina ampolla 10 ml 1"
+      },
+      {
+       "id": "pano-esteril-1",
+       "t": "Paño estéril 1"
+      },
+      {
+       "id": "pano-esteril-fenestrado",
+       "t": "Paño estéril fenestrado 3"
+      },
+      {
+       "id": "guantes-esteriles-s-m-l",
+       "t": "Guantes estériles S-M-L (1-1-1)"
+      },
+      {
+       "id": "jeringa-10-ml-1",
+       "t": "Jeringa 10 ml 1"
+      },
+      {
+       "id": "aguja-subcutanea-1",
+       "t": "Aguja subcutánea 1"
+      }
+     ]
     },
     {
      "id": "extra",
@@ -3434,7 +3619,65 @@ noscript{display:block;padding:16px}
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
-     "nota": "⏱ Comprueba el número de unidades y la caducidad. Paquetes de compresas estériles 5 · paquetes de gasas estériles 10 · gasa vaselinada (unidad) 5 · apósito absorbente adhesivo 10×15 cm 6 · apósito absorbente adhesivo 5×7,5 cm 5 · esparadrapo tipo Hypafix 5 cm 1 · venda crepé 10 cm × 10 m 1 · venda crepé 5 cm × 5 m 1 · empapadores de celulosa 2 · suero de lavado 250 ml 1 · apósito hemostático nasal 8,5–10 cm 1 · Espongostan 7×20 cm 1 · esponja 2 · frío químico 1."
+     "nota": "⏱ Comprueba el número de unidades y la caducidad de cada artículo del kit.",
+     "comps": [
+      {
+       "id": "paquetes-de-compresas-es",
+       "t": "Paquetes de compresas estériles 5"
+      },
+      {
+       "id": "paquetes-de-gasas-esteri",
+       "t": "Paquetes de gasas estériles 10"
+      },
+      {
+       "id": "gasa-vaselinada-unidad-5",
+       "t": "Gasa vaselinada (unidad) 5"
+      },
+      {
+       "id": "aposito-absorbente-adhes",
+       "t": "Apósito absorbente adhesivo 10×15 cm 6"
+      },
+      {
+       "id": "aposito-absorbente-adhesx",
+       "t": "Apósito absorbente adhesivo 5×7,5 cm 5"
+      },
+      {
+       "id": "esparadrapo-tipo-hypafix",
+       "t": "Esparadrapo tipo Hypafix 5 cm 1"
+      },
+      {
+       "id": "venda-crepe-10-cm-10-m-1",
+       "t": "Venda crepé 10 cm × 10 m 1"
+      },
+      {
+       "id": "venda-crepe-5-cm-5-m-1",
+       "t": "Venda crepé 5 cm × 5 m 1"
+      },
+      {
+       "id": "empapadores-de-celulosa",
+       "t": "Empapadores de celulosa 2"
+      },
+      {
+       "id": "suero-de-lavado-250-ml-1",
+       "t": "Suero de lavado 250 ml 1"
+      },
+      {
+       "id": "aposito-hemostatico-nasa",
+       "t": "Apósito hemostático nasal 8,5–10 cm 1"
+      },
+      {
+       "id": "espongostan-7-20-cm-1",
+       "t": "Espongostan 7×20 cm 1"
+      },
+      {
+       "id": "esponja-2",
+       "t": "Esponja 2"
+      },
+      {
+       "id": "frio-quimico-1",
+       "t": "Frío químico 1"
+      }
+     ]
     }
    ],
    "oficial": "Bodega 17",
@@ -4198,7 +4441,29 @@ noscript{display:block;padding:16px}
       "Material deteriorado o roto",
       "No hay stock en el almacén"
      ],
-     "nota": "⏱ Comprueba el número de unidades y la caducidad. Adaptador Luer sin aguja para extracciones de sangre 2 · aguja de extracción de sangre de sistema de vacío con dispositivo de seguridad 21G × 32 mm 2 · palomilla 21G con campana 3 · tubos de analítica (dependen del hospital de referencia) 1 · tubo de pruebas cruzadas 1."
+     "nota": "⏱ Comprueba el número de unidades y la caducidad de cada artículo del kit.",
+     "comps": [
+      {
+       "id": "adaptador-luer-sin-aguja",
+       "t": "Adaptador Luer sin aguja para extracciones de sangre 2"
+      },
+      {
+       "id": "aguja-de-extraccion-de-s",
+       "t": "Aguja de extracción de sangre de sistema de vacío con dispositivo de seguridad 21G × 32 mm 2"
+      },
+      {
+       "id": "palomilla-21g-con-campan",
+       "t": "Palomilla 21G con campana 3"
+      },
+      {
+       "id": "tubos-de-analitica-depen",
+       "t": "Tubos de analítica (dependen del hospital de referencia) 1"
+      },
+      {
+       "id": "tubo-de-pruebas-cruzadas",
+       "t": "Tubo de pruebas cruzadas 1"
+      }
+     ]
     },
     {
      "id": "apos",
@@ -4922,7 +5187,7 @@ function computeSections(){
   });
   if(!CTX.sinNicho){
   var nn=nichoInfo(n),base=(nn.extra||[]).concat(CFG.nichoItems.filter(function(x){return (nn.omitir||[]).indexOf(x.id)===-1;}));
-  var items=base.map(function(x){return {id:'n'+nn.n+'-'+x.id,g:x.g,gc:x.gc,t:x.t,ok:x.ok,notaLbl:x.notaLbl,ph:x.ph,motivos:x.motivos,detalleObl:x.detalleObl,nota:x.nota,soloApp:x.soloApp};});
+  var items=base.map(function(x){return {id:'n'+nn.n+'-'+x.id,g:x.g,gc:x.gc,t:x.t,ok:x.ok,notaLbl:x.notaLbl,ph:x.ph,motivos:x.motivos,detalleObl:x.detalleObl,nota:x.nota,soloApp:x.soloApp,comps:x.comps};});
   (nn.asoc||[]).forEach(function(a,i){items.push({id:'n'+nn.n+'-asoc'+i,t:a+': revisado',ok:'Hecho'});});
   items.forEach(function(it){
     var o=(nn.ov||{})[it.id.replace(/^n\d+-/,'')];
@@ -5123,7 +5388,8 @@ function indiceArticulos(){
       var tit=String(x.t||'').replace(/\s*·\s*\d+ ud\.$/,'');
       ARTS.push({t:x.t,n:nn.n,dentro:'',k:sinTildes(x.t)});
       var nota=String(x.nota||'').replace(/^⏱?\s*Comprueba[^.]*\.\s*/,'').replace(/^Comprueba[^.]*\.\s*/,'');
-      if(nota&&/·/.test(nota)&&/^(Kit|Caja)/.test(x.t))nota.replace(/\.$/,'').split(' · ').forEach(function(c){
+      (x.comps||[]).forEach(function(c){ARTS.push({t:c.t,n:nn.n,dentro:tit,k:sinTildes(c.t+' '+tit)});});
+      if(!x.comps&&nota&&/·/.test(nota)&&/^(Kit|Caja)/.test(x.t))nota.replace(/\.$/,'').split(' · ').forEach(function(c){
         c=c.trim();c=c.charAt(0).toUpperCase()+c.slice(1);if(c)ARTS.push({t:c,n:nn.n,dentro:tit,k:sinTildes(c+' '+tit)});
       });
     });
@@ -5174,7 +5440,7 @@ function abrirBuscarArticulo(){
 /* ---------- próximas caducidades (este mes y el siguiente) ---------- */
 function cadIndice(){
   var r={};
-  CFG.nichos.forEach(function(nn){(nn.extra||[]).forEach(function(x){r['n'+nn.n+'-'+x.id]={t:x.t,n:nn.n,g:x.g||''};});});
+  CFG.nichos.forEach(function(nn){(nn.extra||[]).forEach(function(x){r['n'+nn.n+'-'+x.id]={t:x.t,n:nn.n,g:x.g||''};(x.comps||[]).forEach(function(c){r['n'+nn.n+'-'+x.id+'-'+c.id]={t:c.t+' (dentro de: '+x.t+')',n:nn.n,g:''};});});});
   return r;
 }
 function abrirProximas(){
@@ -5456,7 +5722,7 @@ function cadCambio(id,v,it){
 var CMESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 function cadOk(it){return /^n\d/.test(it.id)&&typeof it.nota==='string'&&it.nota.indexOf('\u23f1')===0;}
 function cadNivel(v){var p=v.split('-'),d=new Date(),m=(+p[0])*12+(+p[1]-1)-(d.getFullYear()*12+d.getMonth());return {m:m,c:m<=1?'r':m<=6?'n':m<=12?'a':'v'};}
-function cadEl(it,box){
+function cadEl(it,box,despues){
   var info=h('span',{class:'cadinfo'});
   var ms=h('select',{'aria-label':'Mes de caducidad'}),ys=h('select',{'aria-label':'Año de caducidad'});
   ms.appendChild(h('option',{value:'',text:'Mes'}));
@@ -5469,6 +5735,7 @@ function cadEl(it,box){
     var p=v.split('-'),n=cadNivel(v);ys.value=p[0];ms.value=p[1];box.classList.add('cad-'+n.c);
     info.textContent='Caduca: '+CMESES[+p[1]-1]+' '+p[0]+' · '+(n.m<0?'¡CADUCADO!':n.m===0?'este mes':n.m===1?'el mes que viene':'faltan '+n.m+' meses');
   }
+  if(despues){var p0=paint;paint=function(){p0();despues();};}
   function ch(){if(ms.value&&ys.value){CAD[it.id]=ys.value+'-'+ms.value;cadSave();cadCambio(it.id,CAD[it.id],it);row.hidden=true;}paint();}
   ms.addEventListener('change',ch);ys.addEventListener('change',ch);
   var row=h('div',{class:'cadrow',hidden:true},[ms,ys,h('button',{type:'button',class:'small',text:'Quitar',onclick:function(){delete CAD[it.id];cadSave();cadCambio(it.id,'',it);ms.value='';ys.value='';paint();}})]);
@@ -5484,7 +5751,12 @@ function buildItem(it){
   if(it.tag)box.appendChild(h('div',{class:'tag',text:it.tag}));
   if(!(it.g&&it.g===it.t))box.appendChild(h('div',{class:'lbl',text:it.lblApp||it.t}));
   if(it.nota)box.appendChild(h('p',{class:'cap',text:it.nota,style:'margin:-4px 0 8px'}));
-  if(cadOk(it))box.appendChild(cadEl(it,box));
+  if(cadOk(it)&&it.comps){
+    var cl=h('div',{class:'cadcomps'},[h('p',{class:'cadch',text:'Caducidad de cada artículo del kit:'})]);
+    var pinta=function(){var peor=null;it.comps.forEach(function(c){var v=CAD[it.id+'-'+c.id];if(v&&(!peor||v<peor))peor=v;});box.classList.remove('cad-r','cad-n','cad-a','cad-v');if(peor)box.classList.add('cad-'+cadNivel(peor).c);};
+    it.comps.forEach(function(c){var sb=h('div',{class:'cadsub'},[h('div',{class:'cadsubt',text:c.t})]);sb.appendChild(cadEl({id:it.id+'-'+c.id,t:c.t+' (kit: '+it.t+')'},sb,pinta));cl.appendChild(sb);});
+    box.appendChild(cl);pinta();
+  }else if(cadOk(it))box.appendChild(cadEl(it,box));
   if(it.fig)box.appendChild(figEl(it.fig));
   if(it.tipo==='foto'){
     box.setAttribute('data-st','foto');
