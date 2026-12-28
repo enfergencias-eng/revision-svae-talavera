@@ -97,7 +97,11 @@ main{max-width:680px;margin:0 auto;padding:0 14px 40px}
 .cadbtn{background:#fff;border:2px solid #0b2a5c;color:#0b2a5c;font-weight:700}
 .cadinfo{display:block;font-weight:800;font-size:.95rem;color:#0c2447;margin:0 0 8px}.cadinfo:empty{display:none}
 .cadret{background:#fff;border:2px solid #c4160c;color:#c4160c;font-weight:800}.cadret.sure{background:#c4160c;color:#fff}
-.cadli{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.cadli .cadret{align-self:flex-start}
+.cadli{display:flex;flex-direction:column-reverse;gap:6px;margin-bottom:12px}
+.sug .cadli>button.cadret{width:auto!important;align-self:flex-end;border-radius:10px!important;border:2px solid #c4160c!important;background:transparent!important;color:#c4160c!important;padding:8px 14px!important;min-height:0!important;font-weight:800}
+.sug .cadli>button.cadret.sure{background:#c4160c!important;color:#fff!important}
+@media (prefers-color-scheme:dark){.sug .cadli>button.cadret{border-color:#ff8a80!important;color:#ff8a80!important}.sug .cadli>button.cadret.sure{background:#c4160c!important;color:#fff!important}}
+.sug .cadli>button.cadit{border-radius:12px!important}
 .cadrow{display:flex;gap:8px;margin:0 0 10px;align-items:center}.cadrow[hidden]{display:none}
 .cadrow select{flex:1;min-width:0;font-size:1.05rem;padding:11px 8px;border-radius:10px;border:2px solid #0b2a5c;background:#fff;color:#0c2447}
 .item.cad-r{animation:cadr 1s ease-in-out infinite}
