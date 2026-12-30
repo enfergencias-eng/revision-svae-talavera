@@ -5027,7 +5027,13 @@ noscript{display:block;padding:16px}
  "cadUrl": "https://script.google.com/macros/s/AKfycbwvHn-Xiq8t9TEELhsx5AnHGxcfQxcTjCz127R_nGFagDqgCqWpbFEMmqQ_bHWqzRx2/exec",
  "extraDias": {
   "2026-12-29": 10
- }
+ },
+ "cadPorUnidad": [
+  7,
+  9,
+  10,
+  13
+ ]
 }
 </script>
 
@@ -5815,8 +5821,10 @@ function cadCambio(id,v,it){
 }
 var CMESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 function cadUds(t){t=String(t||'').replace(/\s*\((kit|dentro de)[^)]*\)\s*$/,'');var m=t.match(/·\s*(\d+)\s*ud\.?/)||t.match(/\((\d+)\)\s*$/)||t.match(/\s(\d+)\s*$/);return m?+m[1]:0;}
-function cadNU(t){var k=cadUds(t);return (k>=2&&k<=3)?k:1;}
-function cadIds(base,t){var k=cadNU(t),r=[base];for(var i=2;i<=k;i++)r.push(base+'-u'+i);return r;}
+function cadPU(base){var m=/^n(\d+)-/.exec(base||'');return !!(m&&(CFG.cadPorUnidad||[]).indexOf(+m[1])!==-1);}
+/* en los nichos de CFG.cadPorUnidad: una caducidad por cada unidad, sea cual sea el número */
+function cadNU(t,base){var k=cadUds(t);if(cadPU(base))return (k>=2&&k<=12)?k:1;return (k>=2&&k<=3)?k:1;}
+function cadIds(base,t){var k=cadNU(t,base),r=[base];for(var i=2;i<=k;i++)r.push(base+'-u'+i);return r;}
 function cadColor(el,ids){var peor=null;ids.forEach(function(id){var v=CAD[id];if(v&&(!peor||v<peor))peor=v;});el.classList.remove('cad-r','cad-n','cad-a','cad-v');if(peor)el.classList.add('cad-'+cadNivel(peor).c);}
 /* una caducidad por unidad cuando hay 2 o 3; con 1 o más de 3, una sola (con más de 3: la que caduca antes + punto rojo) */
 function cadBloque(base,t,suf,cont,despues){
@@ -5852,7 +5860,7 @@ function cadEl(it,box,despues){
   var ret=h('button',{type:'button',class:'small cadret',hidden:true,text:'🗑 Retirado',onclick:function(){
     if(!ret.classList.contains('sure')){ret.classList.add('sure');ret.textContent='¿Retirado? Toca otra vez para quitar la fecha';return;}
     delete CAD[it.id];cadSave();cadCambio(it.id,'',it);ms.value='';ys.value='';paint();}});
-  var nud=cadUds(it.t);
+  var nud=cadPU(it.id)?0:cadUds(it.t);
   var pr=nud>3?h('p',{class:'cadpunto',text:'🔴 Hay '+nud+' unidades: apunta la caducidad de la que caduca antes y márcala con un punto rojo.'}):null;
   var w=h('div',{class:'cadw'},[pr,h('div',{class:'cadtop'},[btn,ret]),info,row]);paint();return w;
 }
@@ -5869,7 +5877,7 @@ function buildItem(it){
     it.comps.forEach(function(c){var sb=h('div',{class:'cadsub'},[h('div',{class:'cadsubt',text:c.t})]);cl.appendChild(sb);todos=todos.concat(cadBloque(it.id+'-'+c.id,c.t,' (kit: '+it.t+')',sb,pinta));});
     box.appendChild(cl);pinta();
   }else if(cadOk(it)){
-    if(cadNU(it.t)>1)box.appendChild(h('p',{class:'cadch',text:'Caducidad de cada unidad:'}));
+    if(cadNU(it.t,it.id)>1)box.appendChild(h('p',{class:'cadch',text:'Caducidad de cada unidad:'}));
     cadBloque(it.id,it.t,'',box,null);
   }
   if(it.fig)box.appendChild(figEl(it.fig));
